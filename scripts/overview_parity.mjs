@@ -176,7 +176,7 @@ try {
     const noAv = list.filter((r) => !r.avImgOk && !r.avCh).length;
     check(`[${s.list}] 行头像有内容`, noAv ? `${noAv} 行空白` : `${list.length}/${list.length}`, '图或首字', noAv === 0,
       list.map((r) => `${r.nameText}:${r.avImgOk ? 'img' : r.avCh ? `字「${r.avCh}」` : '空'}`).slice(0, 3).join(' '));
-    check(`[${s.list}] hero 数值格式`, hero?.valText || '—', '时长/次数', /^\d+\s*(分钟|小时|天)/.test(hero?.valText || ''));
+    check(`[${s.list}] hero 数值格式`, hero?.valText || '—', '时长/次数', /^\d+\s*(分钟|小时|天|次)/.test(hero?.valText || ''));
     check(`[${s.list}] 顺序与接口一致`, list.map((r) => r.nameText).join('/'), src.map((r) => r.name).join('/'),
       list.length === src.length && list.every((r, i) => r.nameText === src[i]?.name));
     if (s.list === 'shrinking') {
@@ -220,12 +220,12 @@ try {
       check(`[${s.list}] 灰条右内缩 25`, Math.round(inset), want.section.bar_right_inset, near(inset, want.section.bar_right_inset, 2));
       check(`[${s.list}] 灰条槽宽 67`, Math.round(r.zone?.w ?? 0), want.row.bar.zone_w, near(r.zone?.w, want.row.bar.zone_w, 1.5));
       check(`[${s.list}] 灰条高 7`, Math.round(r.bar?.h ?? 0), want.row.bar.h, near(r.bar?.h, want.row.bar.h, 1));
-      // 长度 ∝ 相对榜首（与前端同一公式 max(3, round(v/max*67))）
+      // 长度 ∝ 相对榜首（与前端同一公式 min(67, max(3, round(v/max*67)))；变少按 drop 排序，行值可超榜首 → 封顶满槽）
       const src = s.list === 'companions' ? data.companions : s.list === 'passersby' ? data.passersby : data.shrinking;
       const max = Math.max(1, Number(src[0]?.minutes ?? src[0]?.meets ?? 0));
       const bad = rest.map((x, i) => {
         const v = Number(src[i + 1]?.minutes ?? src[i + 1]?.meets ?? 0);
-        const expect = Math.max(3, Math.round((v / max) * want.row.bar.zone_w));
+        const expect = Math.max(3, Math.min(want.row.bar.zone_w, Math.round((v / max) * want.row.bar.zone_w)));
         return x.bar && Math.abs(x.bar.w - expect) <= 2 ? null : `${src[i + 1]?.name}:${Math.round(x.bar?.w ?? 0)}≠${expect}`;
       }).filter(Boolean);
       check(`[${s.list}] 灰条长度∝榜首`, bad.length ? bad.join(' ') : `${rest.length} 行全对`, '±2px', bad.length === 0);

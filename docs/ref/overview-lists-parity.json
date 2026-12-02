@@ -4,10 +4,10 @@
   "width": 1688,
   "height": 1028
  },
- "at": "2026-11-25T06:35:03.452Z",
+ "at": "2026-12-02T08:11:54.803Z",
  "ref": "docs/ref/overview-lists-measure.json",
- "pass": 45,
- "total": 45,
+ "pass": 77,
+ "total": 77,
  "rows": [
   {
    "name": "三块榜单节数",
@@ -66,6 +66,13 @@
    "extra": ""
   },
   {
+   "name": "副标题人数=接口 people_met",
+   "got": "8",
+   "want": "8",
+   "ok": true,
+   "extra": ""
+  },
+  {
    "name": "标题→副标题间距",
    "got": "46",
    "want": "46",
@@ -74,10 +81,45 @@
   },
   {
    "name": "有数据榜单块数",
-   "got": "2",
+   "got": "3",
    "want": "≥2",
    "ok": true,
-   "extra": "companions:3行 passersby:5行"
+   "extra": "companions:4行 shrinking:2行 passersby:5行"
+  },
+  {
+   "name": "有数据榜单块数=接口非空榜数",
+   "got": "3",
+   "want": "3",
+   "ok": true,
+   "extra": "companions:4 shrinking:2 passersby:5"
+  },
+  {
+   "name": "[companions] 行名字非空",
+   "got": "4/4",
+   "want": "全部非空",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[companions] 行头像有内容",
+   "got": "4/4",
+   "want": "图或首字",
+   "ok": true,
+   "extra": "旧日崩解:字「旧」 Bob:字「B」 Carol:字「C」"
+  },
+  {
+   "name": "[companions] hero 数值格式",
+   "got": "2小时9分",
+   "want": "时长/次数",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[companions] 顺序与接口一致",
+   "got": "旧日崩解/Bob/Carol/Alice",
+   "want": "旧日崩解/Bob/Carol/Alice",
+   "ok": true,
+   "extra": ""
   },
   {
    "name": "[companions] 首行是 hero",
@@ -186,8 +228,183 @@
   },
   {
    "name": "[companions] 灰条长度∝榜首",
-   "got": "2 行全对",
+   "got": "3 行全对",
    "want": "±2px",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 行名字非空",
+   "got": "2/2",
+   "want": "全部非空",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 行头像有内容",
+   "got": "2/2",
+   "want": "图或首字",
+   "ok": true,
+   "extra": "Carol:字「C」 Bob:字「B」"
+  },
+  {
+   "name": "[shrinking] hero 数值格式",
+   "got": "20分钟 −67%",
+   "want": "时长/次数",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 顺序与接口一致",
+   "got": "Carol/Bob",
+   "want": "Carol/Bob",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 每行带「少 N%」",
+   "got": "2/2",
+   "want": "全部带",
+   "ok": true,
+   "extra": "Carol · 20分钟 · 少 67% | Bob · 45分钟 · 少 40%"
+  },
+  {
+   "name": "[shrinking] 首行是 hero",
+   "got": "是",
+   "want": "是",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] hero 唯一",
+   "got": "1",
+   "want": "1",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] hero 头像 116 圆",
+   "got": "116×116 / 50%",
+   "want": "116×116 / 50%",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] hero 名字 32/600",
+   "got": "32px/600",
+   "want": "32px/600",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] hero 时长 20px",
+   "got": "20px",
+   "want": "20px",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 名字→时长 25",
+   "got": "25",
+   "want": "25",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] hero 下距 55",
+   "got": "55",
+   "want": "55",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 列表上距 41",
+   "got": "41",
+   "want": "41",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 紧凑头像 50~51",
+   "got": "50",
+   "want": "51",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 紧凑名字 22",
+   "got": "22px",
+   "want": "22px",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 紧凑行距 71.5",
+   "got": "—",
+   "want": "71.5",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 灰条左端固定",
+   "got": "1214",
+   "want": "同一 x",
+   "ok": true,
+   "extra": "右栏右缘 1306"
+  },
+  {
+   "name": "[shrinking] 灰条右内缩 25",
+   "got": "25",
+   "want": "25",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 灰条槽宽 67",
+   "got": "67",
+   "want": "67",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 灰条高 7",
+   "got": "7",
+   "want": "7",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[shrinking] 灰条长度∝榜首",
+   "got": "1 行全对",
+   "want": "±2px",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[passersby] 行名字非空",
+   "got": "5/5",
+   "want": "全部非空",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[passersby] 行头像有内容",
+   "got": "5/5",
+   "want": "图或首字",
+   "ok": true,
+   "extra": "Dave:字「D」 Yu-V:字「Y」 pomelo0511:字「p」"
+  },
+  {
+   "name": "[passersby] hero 数值格式",
+   "got": "37 次",
+   "want": "时长/次数",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "[passersby] 顺序与接口一致",
+   "got": "Dave/Yu-V/pomelo0511/水果蘸水果/Mika",
+   "want": "Dave/Yu-V/pomelo0511/水果蘸水果/Mika",
    "ok": true,
    "extra": ""
   },
@@ -304,14 +521,21 @@
    "extra": ""
   },
   {
-   "name": "[shrinking] 空态有文案",
-   "got": "「没有明显变少的对象」",
-   "want": "非空",
+   "name": "空态块",
+   "got": "本库无空榜",
+   "want": "—",
    "ok": true,
    "extra": ""
   },
   {
    "name": "companions→shrinking 节间距",
+   "got": "138",
+   "want": "138",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "shrinking→passersby 节间距",
    "got": "138",
    "want": "138",
    "ok": true,
@@ -330,7 +554,7 @@
    "x": 1006,
    "y": 95,
    "w": 300,
-   "h": 1230.890625,
+   "h": 1552.890625,
    "right": 1306
   },
   "secs": [
@@ -340,7 +564,7 @@
      "x": 1006,
      "y": 95,
      "w": 300,
-     "h": 420.890625,
+     "h": 491.890625,
      "right": 1306
     },
     "title": {
@@ -366,7 +590,7 @@
      "x": 1006,
      "y": 200.890625,
      "w": 300,
-     "h": 315,
+     "h": 386,
      "right": 1306,
      "mt": 41,
      "gap": 21
@@ -390,6 +614,11 @@
        "right": 1122
       },
       "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "旧",
+      "nameText": "旧日崩解",
+      "valText": "2小时9分",
       "name": {
        "x": 1154,
        "y": 219.59375,
@@ -409,7 +638,7 @@
       },
       "bar": null,
       "zone": null,
-      "label": "旧日崩解 · 1小时55分"
+      "label": "旧日崩解 · 2小时9分"
      },
      {
       "hero": false,
@@ -428,52 +657,14 @@
        "right": 1056
       },
       "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "B",
+      "nameText": "Bob",
+      "valText": "",
       "name": {
        "x": 1078,
        "y": 385.34375,
-       "w": 52.90625,
-       "h": 23.09375,
-       "right": 1130.90625,
-       "font": "22px",
-       "weight": "400"
-      },
-      "val": null,
-      "bar": {
-       "x": 1214,
-       "y": 393.390625,
-       "w": 37,
-       "h": 7,
-       "right": 1251
-      },
-      "zone": {
-       "x": 1214,
-       "y": 393.390625,
-       "w": 67,
-       "h": 7,
-       "right": 1281
-      },
-      "label": "Alice · 1小时3分"
-     },
-     {
-      "hero": false,
-      "box": {
-       "x": 1006,
-       "y": 442.890625,
-       "w": 300,
-       "h": 50,
-       "right": 1306
-      },
-      "av": {
-       "x": 1006,
-       "y": 442.890625,
-       "w": 50,
-       "h": 50,
-       "right": 1056
-      },
-      "avRadius": "50%",
-      "name": {
-       "x": 1078,
-       "y": 456.34375,
        "w": 42.53125,
        "h": 23.09375,
        "right": 1120.53125,
@@ -483,10 +674,58 @@
       "val": null,
       "bar": {
        "x": 1214,
-       "y": 464.390625,
-       "w": 17,
+       "y": 393.390625,
+       "w": 62,
        "h": 7,
-       "right": 1231
+       "right": 1276
+      },
+      "zone": {
+       "x": 1214,
+       "y": 393.390625,
+       "w": 67,
+       "h": 7,
+       "right": 1281
+      },
+      "label": "Bob · 2小时"
+     },
+     {
+      "hero": false,
+      "box": {
+       "x": 1006,
+       "y": 442.890625,
+       "w": 300,
+       "h": 50,
+       "right": 1306
+      },
+      "av": {
+       "x": 1006,
+       "y": 442.890625,
+       "w": 50,
+       "h": 50,
+       "right": 1056
+      },
+      "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "C",
+      "nameText": "Carol",
+      "valText": "",
+      "name": {
+       "x": 1078,
+       "y": 456.34375,
+       "w": 56.984375,
+       "h": 23.09375,
+       "right": 1134.984375,
+       "font": "22px",
+       "weight": "400"
+      },
+      "val": null,
+      "bar": {
+       "x": 1214,
+       "y": 464.390625,
+       "w": 42,
+       "h": 7,
+       "right": 1256
       },
       "zone": {
        "x": 1214,
@@ -495,7 +734,55 @@
        "h": 7,
        "right": 1281
       },
-      "label": "Bob · 30分钟"
+      "label": "Carol · 1小时20分"
+     },
+     {
+      "hero": false,
+      "box": {
+       "x": 1006,
+       "y": 513.890625,
+       "w": 300,
+       "h": 50,
+       "right": 1306
+      },
+      "av": {
+       "x": 1006,
+       "y": 513.890625,
+       "w": 50,
+       "h": 50,
+       "right": 1056
+      },
+      "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "A",
+      "nameText": "Alice",
+      "valText": "",
+      "name": {
+       "x": 1078,
+       "y": 527.34375,
+       "w": 52.90625,
+       "h": 23.09375,
+       "right": 1130.90625,
+       "font": "22px",
+       "weight": "400"
+      },
+      "val": null,
+      "bar": {
+       "x": 1214,
+       "y": 535.390625,
+       "w": 40,
+       "h": 7,
+       "right": 1254
+      },
+      "zone": {
+       "x": 1214,
+       "y": 535.390625,
+       "w": 67,
+       "h": 7,
+       "right": 1281
+      },
+      "label": "Alice · 1小时17分"
      }
     ]
    },
@@ -503,39 +790,15 @@
     "list": "shrinking",
     "box": {
      "x": 1006,
-     "y": 630.890625,
+     "y": 701.890625,
      "w": 300,
-     "h": 58,
+     "h": 309,
      "right": 1306
     },
     "title": {
      "text": "相处变少的人",
      "x": 1006,
-     "y": 630.890625,
-     "w": 300,
-     "h": 24,
-     "right": 1306,
-     "font": "24px",
-     "weight": "600"
-    },
-    "sub": null,
-    "people": null,
-    "empty": "没有明显变少的对象",
-    "list2": []
-   },
-   {
-    "list": "passersby",
-    "box": {
-     "x": 1006,
-     "y": 803.890625,
-     "w": 300,
-     "h": 522,
-     "right": 1306
-    },
-    "title": {
-     "text": "常遇见的路人",
-     "x": 1006,
-     "y": 803.890625,
+     "y": 701.890625,
      "w": 300,
      "h": 24,
      "right": 1306,
@@ -545,7 +808,131 @@
     "sub": null,
     "people": {
      "x": 1006,
-     "y": 868.890625,
+     "y": 766.890625,
+     "w": 300,
+     "h": 244,
+     "right": 1306,
+     "mt": 41,
+     "gap": 21
+    },
+    "empty": null,
+    "list2": [
+     {
+      "hero": true,
+      "box": {
+       "x": 1006,
+       "y": 766.890625,
+       "w": 300,
+       "h": 116,
+       "right": 1306
+      },
+      "av": {
+       "x": 1006,
+       "y": 766.890625,
+       "w": 116,
+       "h": 116,
+       "right": 1122
+      },
+      "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "C",
+      "nameText": "Carol",
+      "valText": "20分钟 −67%",
+      "name": {
+       "x": 1154,
+       "y": 785.59375,
+       "w": 133.046875,
+       "h": 33.59375,
+       "right": 1287.046875,
+       "font": "32px",
+       "weight": "600"
+      },
+      "val": {
+       "x": 1154,
+       "y": 844.1875,
+       "w": 133.046875,
+       "h": 20,
+       "right": 1287.046875,
+       "font": "20px"
+      },
+      "bar": null,
+      "zone": null,
+      "label": "Carol · 20分钟 · 少 67%"
+     },
+     {
+      "hero": false,
+      "box": {
+       "x": 1006,
+       "y": 937.890625,
+       "w": 300,
+       "h": 50,
+       "right": 1306
+      },
+      "av": {
+       "x": 1006,
+       "y": 937.890625,
+       "w": 50,
+       "h": 50,
+       "right": 1056
+      },
+      "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "B",
+      "nameText": "Bob",
+      "valText": "",
+      "name": {
+       "x": 1078,
+       "y": 951.34375,
+       "w": 42.53125,
+       "h": 23.09375,
+       "right": 1120.53125,
+       "font": "22px",
+       "weight": "400"
+      },
+      "val": null,
+      "bar": {
+       "x": 1214,
+       "y": 959.390625,
+       "w": 67,
+       "h": 7,
+       "right": 1281
+      },
+      "zone": {
+       "x": 1214,
+       "y": 959.390625,
+       "w": 67,
+       "h": 7,
+       "right": 1281
+      },
+      "label": "Bob · 45分钟 · 少 40%"
+     }
+    ]
+   },
+   {
+    "list": "passersby",
+    "box": {
+     "x": 1006,
+     "y": 1125.890625,
+     "w": 300,
+     "h": 522,
+     "right": 1306
+    },
+    "title": {
+     "text": "常遇见的路人",
+     "x": 1006,
+     "y": 1125.890625,
+     "w": 300,
+     "h": 24,
+     "right": 1306,
+     "font": "24px",
+     "weight": "600"
+    },
+    "sub": null,
+    "people": {
+     "x": 1006,
+     "y": 1190.890625,
      "w": 300,
      "h": 457,
      "right": 1306,
@@ -558,22 +945,27 @@
       "hero": true,
       "box": {
        "x": 1006,
-       "y": 868.890625,
+       "y": 1190.890625,
        "w": 300,
        "h": 116,
        "right": 1306
       },
       "av": {
        "x": 1006,
-       "y": 868.890625,
+       "y": 1190.890625,
        "w": 116,
        "h": 116,
        "right": 1122
       },
       "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "D",
+      "nameText": "Dave",
+      "valText": "37 次",
       "name": {
        "x": 1154,
-       "y": 887.59375,
+       "y": 1209.59375,
        "w": 90.71875,
        "h": 33.59375,
        "right": 1244.71875,
@@ -582,7 +974,7 @@
       },
       "val": {
        "x": 1154,
-       "y": 946.1875,
+       "y": 1268.1875,
        "w": 90.71875,
        "h": 20,
        "right": 1244.71875,
@@ -590,28 +982,33 @@
       },
       "bar": null,
       "zone": null,
-      "label": "Dave · 33 次"
+      "label": "Dave · 37 次"
      },
      {
       "hero": false,
       "box": {
        "x": 1006,
-       "y": 1039.890625,
+       "y": 1361.890625,
        "w": 300,
        "h": 50,
        "right": 1306
       },
       "av": {
        "x": 1006,
-       "y": 1039.890625,
+       "y": 1361.890625,
        "w": 50,
        "h": 50,
        "right": 1056
       },
       "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "Y",
+      "nameText": "Yu-V",
+      "valText": "",
       "name": {
        "x": 1078,
-       "y": 1053.34375,
+       "y": 1375.34375,
        "w": 46.5625,
        "h": 23.09375,
        "right": 1124.5625,
@@ -621,40 +1018,45 @@
       "val": null,
       "bar": {
        "x": 1214,
-       "y": 1061.390625,
-       "w": 32,
+       "y": 1383.390625,
+       "w": 33,
        "h": 7,
-       "right": 1246
+       "right": 1247
       },
       "zone": {
        "x": 1214,
-       "y": 1061.390625,
+       "y": 1383.390625,
        "w": 67,
        "h": 7,
        "right": 1281
       },
-      "label": "Yu-V · 16 次"
+      "label": "Yu-V · 18 次"
      },
      {
       "hero": false,
       "box": {
        "x": 1006,
-       "y": 1110.890625,
+       "y": 1432.890625,
        "w": 300,
        "h": 50,
        "right": 1306
       },
       "av": {
        "x": 1006,
-       "y": 1110.890625,
+       "y": 1432.890625,
        "w": 50,
        "h": 50,
        "right": 1056
       },
       "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "p",
+      "nameText": "pomelo0511",
+      "valText": "",
       "name": {
        "x": 1078,
-       "y": 1124.34375,
+       "y": 1446.34375,
        "w": 114,
        "h": 23.09375,
        "right": 1192,
@@ -664,40 +1066,45 @@
       "val": null,
       "bar": {
        "x": 1214,
-       "y": 1132.390625,
-       "w": 30,
+       "y": 1454.390625,
+       "w": 29,
        "h": 7,
-       "right": 1244
+       "right": 1243
       },
       "zone": {
        "x": 1214,
-       "y": 1132.390625,
+       "y": 1454.390625,
        "w": 67,
        "h": 7,
        "right": 1281
       },
-      "label": "pomelo0511 · 15 次"
+      "label": "pomelo0511 · 16 次"
      },
      {
       "hero": false,
       "box": {
        "x": 1006,
-       "y": 1181.890625,
+       "y": 1503.890625,
        "w": 300,
        "h": 50,
        "right": 1306
       },
       "av": {
        "x": 1006,
-       "y": 1181.890625,
+       "y": 1503.890625,
        "w": 50,
        "h": 50,
        "right": 1056
       },
       "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "水",
+      "nameText": "水果蘸水果",
+      "valText": "",
       "name": {
        "x": 1078,
-       "y": 1195.34375,
+       "y": 1517.34375,
        "w": 110,
        "h": 23.09375,
        "right": 1188,
@@ -707,40 +1114,45 @@
       "val": null,
       "bar": {
        "x": 1214,
-       "y": 1203.390625,
-       "w": 30,
+       "y": 1525.390625,
+       "w": 29,
        "h": 7,
-       "right": 1244
+       "right": 1243
       },
       "zone": {
        "x": 1214,
-       "y": 1203.390625,
+       "y": 1525.390625,
        "w": 67,
        "h": 7,
        "right": 1281
       },
-      "label": "水果蘸水果 · 15 次"
+      "label": "水果蘸水果 · 16 次"
      },
      {
       "hero": false,
       "box": {
        "x": 1006,
-       "y": 1252.890625,
+       "y": 1574.890625,
        "w": 300,
        "h": 50,
        "right": 1306
       },
       "av": {
        "x": 1006,
-       "y": 1252.890625,
+       "y": 1574.890625,
        "w": 50,
        "h": 50,
        "right": 1056
       },
       "avRadius": "50%",
+      "avImg": false,
+      "avImgOk": false,
+      "avCh": "M",
+      "nameText": "Mika",
+      "valText": "",
       "name": {
        "x": 1078,
-       "y": 1266.34375,
+       "y": 1588.34375,
        "w": 50.9375,
        "h": 23.09375,
        "right": 1128.9375,
@@ -750,19 +1162,19 @@
       "val": null,
       "bar": {
        "x": 1214,
-       "y": 1274.390625,
-       "w": 28,
+       "y": 1596.390625,
+       "w": 27,
        "h": 7,
-       "right": 1242
+       "right": 1241
       },
       "zone": {
        "x": 1214,
-       "y": 1274.390625,
+       "y": 1596.390625,
        "w": 67,
        "h": 7,
        "right": 1281
       },
-      "label": "Mika · 14 次"
+      "label": "Mika · 15 次"
      }
     ]
    }

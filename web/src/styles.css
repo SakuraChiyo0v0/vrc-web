@@ -931,6 +931,7 @@ body {
 .ov-av img { width: 100%; height: 100%; object-fit: cover; }
 .ov-av-ch { font-size: 20px; font-weight: 600; color: var(--content-secondary); }
 .ov-person-hero { gap: 32px; margin-bottom: 34px; } /* 行距 21 + 34 = 真机首名下方 55 */
+.ov-person-hero:last-child { margin-bottom: 0; } /* 榜单只有 hero 一行时不再多留 34（节间距仍 138） */
 .ov-person-hero .ov-av { width: 116px; height: 116px; }
 .ov-person-hero .ov-av-ch { font-size: 40px; }
 .ov-person-main { min-width: 0; display: flex; flex-direction: column; }

@@ -817,9 +817,12 @@ for (const [width, height] of VIEWS) {
       ok: palExp.open && palExp.focused && palExp.aside && palExp.inView && !!palExp.nav.id,
       error: palExp.open ? null : 'Ctrl K 在展开态打不开面板'
     });
-    // 输入 'a' 过滤出多条 → 记下选中 index，↓ 后 +1，↑ 回原位
-    await page.keyboard.type('a');
-    await page.waitForTimeout(900);
+    // 搜索结果异步返回；等实际渲染出第二条，再开始验证键盘行为。
+    const paletteInput = page.getByTestId('palette').locator('input');
+    if (palExp.open) {
+      await paletteInput.fill('a');
+      await page.locator('.cmdk-list button').nth(1).waitFor({ state: 'visible', timeout: 6000 }).catch(() => {});
+    }
     const sel = () => page.evaluate(() => {
       const btns = [...(document.querySelector('.cmdk-list')?.querySelectorAll('button') ?? [])];
       const idx = btns.findIndex((el) => (el.getAttribute('style') ?? '').includes('selected-surface'));
@@ -866,10 +869,11 @@ for (const [width, height] of VIEWS) {
       title: `「${fd.name}」 id=${fd.idTitle.slice(0, 10)}`, want: `抽屉名字 =「${wantName}」、面板已关、侧栏在位`,
       active: `palette=${fd.palette} aside=${fd.aside}`, hit: '-',
       ok: !fd.palette && fd.card && fd.aside && (fd.name === wantName || (!!wantName && fd.name.includes(wantName))),
-      error: fd.card ? `名字不符：抽屉「${fd.name}」/ 期望「${wantName}」` : 'Enter 后没打开好友抽屉'
+      error: fd.card ? `名字不符：抽屉「${fd.name}」/ 期望「${wantName}」` : `Enter 后没打开好友抽屉；结果：${s0.labels.slice(0, 4).join('/') || '空'}`
     });
-    // 关抽屉 → Ctrl K → 点面板外的遮罩 → 必须关掉，侧栏与当前页高亮不变
-    await page.click('.fd-close');
+    // Enter 未开抽屉时，上面的断言仍失败；单独复位以便继续验证遮罩。
+    if (fd.card) await page.locator('.fd-card .fd-close').click({ timeout: 5000 });
+    else if (fd.palette) await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     await page.keyboard.press('Control+k');
     await page.waitForTimeout(350);

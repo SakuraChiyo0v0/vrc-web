@@ -141,9 +141,21 @@ await ins(`insert into friend_session (id, user_id, started_at, ended_at, minute
 await ins(`insert into friend_session (id, user_id, started_at, ended_at, minutes, location, world_id, world_name, status)
            values (?,?,?,?,?,?,?,?,?)`,
   ['s_carol_d5', 'usr_carol', at(daysAgo(5) - 60 * MIN - 2 * 60 * MIN), at(daysAgo(5) - 2 * 60 * MIN), 60, 'wrld_c:2~region(us)', 'wrld_c', '夜の喫茶店', 'active']);
+// 第二半要落在「至今」这半边（概览区间 = 最早停留→现在，半界约 now-3d）：
+// 放在 day2 而不是 day3，否则整段被算进第一半，落差恒 100%、「变少」的分档文案测不到。
 await ins(`insert into friend_session (id, user_id, started_at, ended_at, minutes, location, world_id, world_name, status)
            values (?,?,?,?,?,?,?,?,?)`,
-  ['s_carol_d3', 'usr_carol', at(daysAgo(3) - 55 * MIN - 2 * 60 * MIN), at(daysAgo(3) - 25 * MIN - 2 * 60 * MIN), 30, 'wrld_c:2~region(us)', 'wrld_c', '夜の喫茶店', 'active']);
+  ['s_carol_d2', 'usr_carol', at(daysAgo(2) - 20 * MIN - 2 * 60 * MIN), at(daysAgo(2) - 2 * 60 * MIN), 20, 'wrld_c:2~region(us)', 'wrld_c', '夜の喫茶店', 'active']);
+// 第二行（Bob）：第一半 80 分钟（day6 世界 Alpha Club，落在我的停留里）、第二半 45 分钟 → 少 44%
+await ins(`insert into friend_session (id, user_id, started_at, ended_at, minutes, location, world_id, world_name, status)
+           values (?,?,?,?,?,?,?,?,?)`,
+  ['s_bob_d6', 'usr_bob', at(daysAgo(6) - 200 * MIN), at(daysAgo(6) - 120 * MIN), 80, 'wrld_a:1', 'wrld_a', 'Alpha Club', 'active']);
+await ins(`insert into friend_session (id, user_id, started_at, ended_at, minutes, location, world_id, world_name, status)
+           values (?,?,?,?,?,?,?,?,?)`,
+  ['s_bob_d4', 'usr_bob', at(daysAgo(4) - 180 * MIN), at(daysAgo(4) - 125 * MIN), 55, 'wrld_a:1', 'wrld_a', 'Alpha Club', 'active']);
+await ins(`insert into friend_session (id, user_id, started_at, ended_at, minutes, location, world_id, world_name, status)
+           values (?,?,?,?,?,?,?,?,?)`,
+  ['s_bob_d1', 'usr_bob', at(daysAgo(1) - 140 * MIN), at(daysAgo(1) - 125 * MIN), 15, 'wrld_a:1', 'wrld_a', 'Alpha Club', 'active']);
 
 // 124 足迹：抽屉「足迹」tab 要能看到「默认折叠 + 展开只取最近 10 条」。
 // friend_event（上线/下线/换房）在足迹里被过滤掉，所以这里只种会话/到访/状态/资料变更：
@@ -216,6 +228,7 @@ const plan = [
   [6, 'wrld_a', 'Alpha Club', 95], [6, 'wrld_c', '夜の喫茶店', 40],
   [5, 'wrld_b', 'Beta Lounge', 70], [4, 'wrld_a', 'Alpha Club', 120],
   [5, 'wrld_c', '夜の喫茶店', 60], // 与 Carol 的 day5 会话重叠：概览「相处变少的人」需要前后半落差
+  [2, 'wrld_c', '夜の喫茶店', 20], // 与 Carol 的 day2 会话重叠（第二半 20 分钟 → 少 67%）
   [3, 'wrld_c', '夜の喫茶店', 55], [2, 'wrld_a', 'Alpha Club', 80],
   [1, 'wrld_b', 'Beta Lounge', 45], [1, 'wrld_a', 'Alpha Club', 30],
   [0, 'wrld_a', 'Alpha Club', 60],

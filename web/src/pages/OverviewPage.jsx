@@ -133,7 +133,7 @@ function PersonRow({ r, hero, max, suffix, onClick }) {
       </span>
       {hero ? null : (
         <span className="ov-person-barzone" aria-hidden="true">
-          <span className="ov-person-bar" style={{ width: `${Math.max(3, Math.round((v / max) * 67))}px` }} />
+          <span className="ov-person-bar" style={{ width: `${Math.min(67, Math.max(3, Math.round((v / max) * 67)))}px` }} />
         </span>
       )}
     </button>
