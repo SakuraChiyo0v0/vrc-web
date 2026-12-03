@@ -1706,7 +1706,7 @@ html[data-phone='1'] #root {
 /* 原版把名片整张铺在卡片里当背景（不是世界缩略图） */
 /* 源码 ProfileNameplate：inset-y-0.5 right-0 w-2/3 -z-10，向左渐隐，active 才不透明 */
 .loc-card > .profile-nameplate {
-  top: 2px; bottom: 2px; right: 0; left: auto; width: 66%; opacity: .5; z-index: 0; border-radius: inherit;
+  top: 2px; right: 0; left: auto; width: 66%; height: calc(100% - 4px); opacity: .5; z-index: 0; border-radius: inherit;
   mask-image: linear-gradient(to left, #000, rgb(0 0 0 / .7) 25%, rgb(0 0 0 / .3) 55%, rgb(0 0 0 / .08) 80%, transparent);
 }
 .loc-card:hover > .profile-nameplate { opacity: 1; }
