@@ -1706,11 +1706,11 @@ html[data-phone='1'] #root {
 /* 原版把名片整张铺在卡片里当背景（不是世界缩略图） */
 /* 源码 ProfileNameplate：inset-y-0.5 right-0 w-2/3 -z-10，向左渐隐，active 才不透明 */
 .loc-card > .profile-nameplate {
-  inset-block: 2px; inset-inline: auto 0; width: 66%; opacity: .5; z-index: 0; border-radius: inherit;
+  top: 2px; bottom: 2px; right: 0; left: auto; width: 66%; opacity: .5; z-index: 0; border-radius: inherit;
   mask-image: linear-gradient(to left, #000, rgb(0 0 0 / .7) 25%, rgb(0 0 0 / .3) 55%, rgb(0 0 0 / .08) 80%, transparent);
 }
 .loc-card:hover > .profile-nameplate { opacity: 1; }
-.loc-card > .profile-nameplate .profile-nameplate-image { object-position: right center; }
+.loc-card > .profile-nameplate .profile-nameplate-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
 /* 名片层要压住卡片底色、又不能盖字：正文抬到 z1 */
 .loc-card > .loc-body { position: relative; z-index: 1; }
 /* 源码 Card：ring-1 + rounded-xl + bg-card，没有叠图 */
