@@ -43,7 +43,7 @@ const userId = /^usr_[a-f0-9-]{36}$/i;
 const itemId = /^invt_[a-f0-9-]{36}$/i;
 const HOUR = 3600_000;
 const color = value => typeof value === 'string' && /^#?[\da-f]{6}$/i.test(value) ? `#${value.replace(/^#/, '')}` : undefined;
-const pause = ms => new Promise(resolve => setTimeout(resolve, ms)).unref();
+const pause = ms => new Promise(resolve => { const t = setTimeout(resolve, ms); t.unref?.(); });
 
 function image(value) {
   try {
@@ -101,8 +101,9 @@ export function createProfileArt({ enabled = process.env.VRC_PROFILE_ART !== '0'
           if (profiles.size > 1500) profiles.delete(profiles.keys().next().value);
           if (templates.size > 500) templates.delete(templates.keys().next().value);
         } catch (error) {
-          const wait = error.status === 429 || error.status === 401 || error.status === 403 ? 15 * 60_000 : 30_000;
+          const wait = error.status === 429 ? 2 * 60_000 : error.status === 401 || error.status === 403 ? 5 * 60_000 : 30_000;
           pausedUntil = Date.now() + wait;
+          console.error(`[profile-art] ${id} 失败 ${error.status ?? ''} ${error.message}，暂停 ${Math.round(wait / 1000)}s`);
           break;
         } finally { active = undefined; }
       }
