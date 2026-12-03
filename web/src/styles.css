@@ -1704,14 +1704,14 @@ html[data-phone='1'] #root {
 }
 .loc-card { background: var(--surface-panel); border: 1px solid var(--stroke-default); }
 /* 原版把名片整张铺在卡片里当背景（不是世界缩略图） */
+/* 源码 ProfileNameplate：inset-y-0.5 right-0 w-2/3 -z-10，向左渐隐，active 才不透明 */
 .loc-card > .profile-nameplate {
-  inset: 0; width: 100%; opacity: .92; mask-image: none; z-index: -2; border-radius: inherit;
+  inset-block: 2px; inset-inline: auto 0; width: 66%; opacity: .5; z-index: -2; border-radius: inherit;
+  mask-image: linear-gradient(to left, #000, rgb(0 0 0 / .7) 25%, rgb(0 0 0 / .3) 55%, rgb(0 0 0 / .08) 80%, transparent);
 }
+.loc-card:hover > .profile-nameplate { opacity: 1; }
 .loc-card > .profile-nameplate .profile-nameplate-image { object-position: right center; }
-.loc-card::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-  background: color-mix(in oklch, var(--surface-panel) 55%, transparent);
-}
+/* 源码 Card：ring-1 + rounded-xl + bg-card，没有叠图 */
 .loc-card .avatar { width: 52px !important; height: 52px !important; }
 .loc-card .loc-top { height: 52px; gap: 12px; }
 .loc-dur { display: none !important; }
