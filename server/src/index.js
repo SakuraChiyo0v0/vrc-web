@@ -79,8 +79,9 @@ registerLibraryRoutes(app, { db, T, iso });
 registerInsightRoutes(app, { db, T, iso });
 registerExtRoutes(app, { db, T, iso });
 registerShareRoutes(app, { db, T, iso });
-const profileArt = createProfileArt();
+const profileArt = createProfileArt({ db });
 registerRound2Routes(app, { db, T, iso, profileArt });
+console.log(`[profile-art] 回填 ${await profileArt.hydrate()} 条装扮缓存`);
 // 搜索缓存启动即预热（2 秒左右），换取之后每次搜索都在 10ms 内
 try { await app.warmSearchCache(); } catch (e) { console.error('[search] 预热失败', e.message); }
 registerRound3Routes(app, { db, T, iso });

@@ -53,7 +53,7 @@ function image(value) {
   } catch { /* no usable image */ }
 }
 
-export function createProfileArt({ enabled = process.env.VRC_PROFILE_ART !== '0', request = readVRChat } = {}) {
+export function createProfileArt({ enabled = process.env.VRC_PROFILE_ART !== '0', request = readVRChat, db = null } = {}) {
   const profiles = new Map();
   const templates = new Map();
   const queue = new Set();
@@ -107,7 +107,10 @@ export function createProfileArt({ enabled = process.env.VRC_PROFILE_ART !== '0'
         try {
           const value = await load(id);
           profiles.delete(id); // Keep stale art until a refresh succeeds.
-          profiles.set(id, { value, until: Date.now() + (value ? 6 : 3) * HOUR });
+          const until = Date.now() + (value ? 6 : 3) * HOUR;
+          profiles.set(id, { value, until });
+          // 落库：部署/重启后不必重新慢慢预热（缓存是内存的，之前每次发版都清空）
+          db?.query('insert into vrc.profile_art (user_id, art, until) values (?, ?::jsonb, to_timestamp(?/1000.0)) on conflict (user_id) do update set art = excluded.art, until = excluded.until', [id, JSON.stringify(value), until]).catch(() => {});
           if (profiles.size > 1500) profiles.delete(profiles.keys().next().value);
           if (templates.size > 500) templates.delete(templates.keys().next().value);
         } catch (error) {
@@ -120,6 +123,17 @@ export function createProfileArt({ enabled = process.env.VRC_PROFILE_ART !== '0'
     } finally { running = false; }
   }
   return {
+    /** 启动时把未过期的装扮缓存读回内存 */
+    async hydrate() {
+      if (!db || !enabled) return 0;
+      try {
+        await db.query('create table if not exists vrc.profile_art (user_id text primary key, art jsonb, until timestamptz not null)');
+        const rows = await db.query('select user_id, art, (extract(epoch from until) * 1000) as until_ms from vrc.profile_art where until > now()');
+        const now = Date.now();
+        for (const r of rows) if (r.until_ms > now) profiles.set(r.user_id, { value: r.art, until: Number(r.until_ms) });
+        return rows.length;
+      } catch (error) { console.error('[profile-art] 缓存回填失败', error.message); return 0; }
+    },
     cached(id) { return profiles.get(id)?.value ?? null; },
     ready(id) { return !enabled || !userId.test(id) || profiles.has(id); },
     warm(ids, first = false) {
