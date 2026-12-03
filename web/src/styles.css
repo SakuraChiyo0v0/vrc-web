@@ -1717,3 +1717,7 @@ html[data-phone='1'] #root {
 .loc-name { font-size: 16px; line-height: 1.25; }
 .loc-world, .loc-status { font-size: 13px; }
 @media (max-width: 767px) { .loc-card { height: 78px; min-height: 78px; } .loc-card .avatar { width: 48px !important; height: 48px !important; } }
+
+/* 第二行与昵称左对齐（头像 52 + 间距 12），原版就是这样收在名字下面 */
+.loc-world, .loc-status { margin-left: 64px; }
+@media (max-width: 767px) { .loc-world, .loc-status { margin-left: 60px; } }
