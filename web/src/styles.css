@@ -32,6 +32,9 @@
   --state-selected-surface: color-mix(in oklab, var(--primary) 9%, transparent);
   --radius: 10px;
   --status-online: #2ed319;
+  /* 好友位置卡角标：真机裁图 docs/ref/vrcx0-locations.png 量到实心 #68d043（不是 --status-online 的 #2ed319），
+     在线一律绿、离线灰，状态差异只写文案。 */
+  --status-badge-online: #68d043;
   --status-joinme: #00b8ff;
   --status-busy: #c80928;
   --status-askme: #e97c03;
@@ -231,7 +234,7 @@ body {
    * 顶层行距 40 = 行高 36 + 行间 4；二级 35 = 行高 31 + 4；二级左移 27（竖线 + 内边距）
    * 对应 VRCX-0 sidebar.tsx h-8×1.1 / h-7×1.1 + SidebarMenu gap-1 + SidebarMenuSub mx-3.5 border-l px-2.5 */
   .nav-item {
-    display: flex; align-items: center; gap: .5rem; height: 36px; margin: 0 0 4px; padding: 0 .5rem;
+    display: flex; align-items: center; gap: .625rem; height: 36px; margin: 0 0 4px; padding: 0 .5rem;
     border-radius: 7px; color: var(--content-secondary); font-size: 13px;
     /* 导航密度是定值：窗口矮到装不下时让 <nav> 自己滚，条目不许被 flex 压扁。
        实测 1366×768 / 1024×768 未加这行时行高 36→23（21 项 × 40 > 可用高），
@@ -239,9 +242,10 @@ body {
     flex: none;
   }
   .nav-item:hover { background: var(--state-hover-surface); color: var(--content-primary); }
-  /* 图标列 14px（w-3.5）：矢量 14×14 居中、整体 60% 不透明度（原字体字符的 opacity-60）。
-     真机图标列左端 x=18（nav 左右 padding 10 + 行内 padding 8）、二级 +27。 */
-  .nav-icon { display: flex; align-items: center; justify-content: center; flex: none; height: 14px; opacity: .6; }
+  /* 图标列 16px（w-4，spec.chrome.nav.icon_size）：矢量 16×16 居中、整体 60% 不透明度。
+     真机量测图标墨迹 13×14、图标到文字 13px、文字左端 inner45；14px 列 + gap8 时墨迹仅 10×10、
+     文字左端 40（偏左 5）。真机图标列左端 x=18（nav 左右 padding 10 + 行内 padding 8）、二级 +27。 */
+  .nav-icon { display: flex; align-items: center; justify-content: center; flex: none; height: 16px; opacity: .6; }
   .nav-glyph { display: block; }
   .nav-chevron { font-size: 13px; line-height: 1; opacity: .55; transition: transform .15s ease; }
   .nav-chevron[data-open='true'] { transform: rotate(90deg); }
@@ -405,15 +409,23 @@ body {
      单元格 padding-left 58（首列文字落在表格左 +77）、表头 44、行 44、一屏 19 行、无页脚 */
   .feed-page { display: flex; flex-direction: column; height: 100%; min-height: 0; }
   .feed-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-left: 19px; }
-  .feed-toolbar { display: flex; align-items: center; gap: 8px; flex: 0 0 54px; height: 54px; box-sizing: border-box; padding: 14px 24px 0 29px; }
-  .feed-views { display: inline-flex; border: 1px solid var(--stroke-default); border-radius: 6px; overflow: hidden; }
-  .feed-views button { width: 30px; height: 24px; display: grid; place-items: center; font-size: 12px; color: var(--content-secondary); }
+  /* 124 按真机像素量测（docs/ref/vrcx0-feed.png 工具条带 y50..100）：控件高 34（真机搜索框 1016..1321 / y67..100），
+     底边贴表头顶（真机搜索框底 = 表头顶 101）；搜索框右缘与表格右缘齐平（真机 1321 ≈ 表格 1322），
+     日期是框内一枚 25px 日历图标，不是 mm/dd/yyyy 文本框。 */
+  .feed-toolbar { display: flex; align-items: flex-end; gap: 8px; flex: 0 0 54px; height: 54px; box-sizing: border-box; padding: 0 0 0 29px; }
+  .feed-views { display: inline-flex; height: 34px; box-sizing: border-box; border: 1px solid var(--stroke-default); border-radius: 6px; overflow: hidden; }
+  .feed-views button { width: 30px; height: 100%; display: grid; place-items: center; font-size: 12px; color: var(--content-secondary); }
   .feed-views button[data-active='true'] { background: var(--surface-raised); color: var(--content-primary); }
-  .feed-select select { height: 24px; padding: 0 .25rem; font-size: 12px; color: var(--content-secondary); background: transparent; border: 0; }
-  .feed-search { margin-left: auto; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px;
-    border: 1px solid var(--stroke-default); border-radius: 6px; min-width: 300px; color: var(--content-tertiary); }
+  .feed-select select { height: 34px; padding: 0 .25rem; font-size: 12px; color: var(--content-secondary); background: transparent; border: 0; }
+  .feed-search { margin-left: auto; display: flex; align-items: center; gap: 6px; height: 34px; width: 305px; flex: none; padding: 0 8px;
+    border: 1px solid var(--stroke-default); border-radius: 6px; color: var(--content-tertiary); }
   .feed-search input[data-testid='feed-search'] { flex: 1 1 auto; min-width: 0; background: transparent; border: 0; outline: 0; font-size: 12px; }
-  .feed-search input[type='date'] { width: 108px; background: transparent; border: 0; color: var(--content-tertiary); font-size: 11px; }
+  /* 日期：真机只有图标，点击开原生选择器；输入本体透明覆盖图标区 */
+  .feed-date { position: relative; flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 4px; cursor: pointer; }
+  .feed-date:hover { background: var(--surface-raised); }
+  .feed-date[data-active='true'] { color: var(--content-primary); background: var(--surface-raised); }
+  .feed-date-ico { display: grid; place-items: center; pointer-events: none; }
+  .feed-date-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; }
   .feed-tbl { table-layout: fixed; }
   .feed-tbl thead th { height: 44px; font-size: 12px; }
   .feed-tbl thead th, .feed-tbl tbody td { padding-left: 58px; padding-right: 12px; }
@@ -447,7 +459,9 @@ body {
    * 右 13 = chrome.rail.right_gap（inner 右缘 − 面板右缘）；面板宽因此正好 1398（spec.chrome.content） */
   .workspace {
     margin: 0 13px 0 0; border-radius: 12px;
-    background: var(--surface-panel);
+    /* 真机 docs/ref/vrcx0-locations.png：内容面板是纯白（#fff），浅灰底只留给卡片（--surface-panel）；
+       用 surface-panel 当面板底会让卡片与底板同色，只剩 1px 边框区分。 */
+    background: var(--surface-canvas);
     box-shadow:
       inset 0 1px 0 var(--workspace-highlight),
       0 0 0 1px var(--workspace-edge);
@@ -1343,10 +1357,46 @@ html[data-phone='1'] #root {
  * 卡片量测来自 spec.friends_locations：高 96 / 头像 56 / 无边框 / 透明底 / 4 行文字；
  * 列数按真机档：≥1600 六列、1280–1599 四列、768–1279 三列、<768 两列（spec columns 2 = 手机档）。
  */
-.loc-groups { display: flex; flex-direction: column; gap: 14px; }
+.loc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.loc-view-switch, .loc-facets { display: flex; align-items: center; gap: 4px; }
+.loc-view-switch { flex: none; padding: 2px; border: 1px solid var(--stroke-subtle); border-radius: 8px; background: var(--surface-raised); }
+.loc-toolbar .chip { height: 30px; border-radius: 6px; white-space: nowrap; }
+.loc-view-switch .chip { height: 26px; width: 30px; padding: 0; justify-content: center; background: transparent; border-color: transparent; }
+.loc-toolbar .chip:not(:disabled):hover { background: var(--state-hover-surface); }
+.loc-toolbar .chip[aria-pressed='true'] { color: var(--content-primary); background: var(--state-selected-surface); }
+.loc-facets { flex-wrap: wrap; min-width: 0; }
+.loc-facets .chip:not([aria-pressed='true']) { background: transparent; border-color: transparent; }
+.loc-facets .chip span { color: var(--content-secondary); }
+.loc-search { flex: 0 1 220px; min-width: 120px; height: 32px; margin-inline-start: auto; display: flex; align-items: center; gap: 7px; padding-inline: 9px; border: 1px solid var(--stroke-subtle); border-radius: 7px; background: var(--surface-panel); color: var(--content-secondary); }
+.loc-search svg { flex: none; }
+.loc-search input { width: 100%; min-width: 0; background: transparent; outline: none; color: var(--content-primary); font-size: 12px; }
+.loc-search input::placeholder { color: var(--content-tertiary); }
+.loc-search:focus-within, .loc-toolbar .chip:focus-visible { outline: 2px solid var(--content-secondary); outline-offset: 1px; }
+.loc-toolbar [data-count='filtered'] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .loc-facets { flex: 1 1 220px; }
+  .loc-toolbar .chip, .loc-search { min-height: 36px; }
+  .loc-search { flex: 1 1 110px; min-width: 0; margin-inline-start: 0; }
+}
+/* 横屏手机键盘弹起（可视高 ~170）时工具栏会折成两行 68px，把首块内容压到只剩 50px
+   （kb-matrix@friends@844x390 实测 top=120 露出=50，要求 ≥60；worlds 无工具栏首条 top=84）。
+   窄高一律单行横向滚动、贴顶，首块回到 76。 */
+@media (max-height: 500px) {
+  .loc-toolbar { flex-wrap: nowrap; gap: 6px; margin-bottom: 6px; overflow-x: auto; scrollbar-width: none; }
+  .loc-facets { flex-wrap: nowrap; flex: 0 1 auto; }
+  .loc-search { flex: 0 0 150px; min-width: 0; }
+  /* 单行压缩到 32 而不是 30：低于 32 会跌破触控下限（mobile_parity 横屏 844/932 实测 30→✗），
+     32 仍比折行后的 68 矮，首块内容仍能露出 ≥60。 */
+  .loc-toolbar .chip, .loc-search { min-height: 32px; }
+}
+/* 2026-12-03 像素量测 docs/ref/vrcx0-locations.png（同一 1700×1040 视口）：
+ *  组头文字顶 → 卡片顶 = 35（头盒内文字上下各留 9 → margin-bottom 19）
+ *  卡片底 → 下一组头文字顶 = 45（头盒上留 9 → 组间距 36）
+ * 改前 0 / 14：组头和卡片贴在一起、组与组之间只有 14，整页比真机紧 31px/组。 */
+.loc-groups { display: flex; flex-direction: column; gap: 36px; }
 .loc-head {
   display: flex; align-items: center; gap: 6px;
-  height: 24px; padding: 0 2px; font-size: 12px;
+  height: 24px; margin-bottom: 19px; padding: 0 2px; font-size: 12px;
   color: var(--content-secondary);
 }
 .loc-head[data-collapsible] { cursor: pointer; user-select: none; }
@@ -1390,7 +1440,8 @@ html[data-phone='1'] #root {
 .loc-card:hover { background: var(--state-hover-surface); }
 .loc-card .avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; }
 .loc-card .avatar img { border-radius: 50%; }
-.loc-card .dot { width: 9px; height: 9px; right: 1px; bottom: 1px; border: 2px solid var(--surface-panel); }
+/* 真机角标：实心 10 + 白环 2×2 → 外径 14；量自 docs/ref/vrcx0-locations.png（绿块 10px 宽 + 外侧近白描边） */
+.loc-card .dot { width: 14px; height: 14px; right: 0; bottom: 0; border: 2px solid var(--surface-panel); }
 .loc-body { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 0; font-size: 11px; line-height: 1.45; }
 /* 上段：头像 56 正圆 + 右列（名字在上、在线时长在下），高度固定 56 好和 96 的总高对齐 */
 .loc-top { flex: none; display: flex; align-items: center; gap: 10px; height: 56px; min-width: 0; }
@@ -1464,14 +1515,14 @@ html[data-phone='1'] #root {
   /* 搜索框容器桌面定高 26：移动端把 input 抬到 36 后 input 会溢出容器上下各 2px，
      而表格紧跟其后绘制 → 搜索框下半截被表格行盖住，点它命中的是 TD（实测 390 宽 center 命中 TD.truncate）。
      容器改成随内容高度走。 */
-  .feed-search { height: auto; min-height: 36px; }
+  .feed-search { height: auto; min-height: 36px; width: auto; }
   /* 工具栏搜索框桌面写死 min-width 300，360 视口会顶出屏幕 → 允许换行、可压缩 */
   /* 工具栏桌面是 flex:0 0 54px（定高不参与伸缩）：移动端允许换行后内容会折到第二行，
      flex-basis 仍是 54 → 行溢出容器往下压进表格，搜索框被表格盖住（390 宽 center 命中 TD）。
      改成按内容高度伸缩。 */
   .feed-toolbar { flex: 0 0 auto; flex-wrap: wrap; height: auto; min-height: 54px; padding: 10px 16px; row-gap: 8px; }
   .feed-search { min-width: 0; flex: 1 1 180px; }
-  .feed-search input[type='date'] { width: 96px; }
+  .feed-date { width: 36px; height: 36px; }
   /* 搜索页 hero 封面：桌面 420 定宽，手机上压成整行 */
   .res-hero-thumb { width: 100%; flex: none; max-width: 420px; }
   /* 徽标 / 区域码 / 侧栏次级行：10.5px 在 390 视口糊成一团 */
@@ -1532,13 +1583,11 @@ html[data-phone='1'] #root {
      前四条与源码里带父级/属性的规则同权重，靠排在后面生效（否则选择器优先级低的会被压回 11/12px）。 */
   .feed-select select,
   .feed-search input[data-testid='feed-search'],
-  .feed-search input[type='date'],
   .sess-search input,
   input:not([type='checkbox']):not([type='radio']),
   select,
   textarea { font-size: 16px; }
-  /* 16px 的日期框原先 96px 放不下「2026/11/24」，给到 112（工具栏已允许换行） */
-  .feed-search input[type='date'] { width: 112px; }
+  /* 日期已收成框内图标（原生 date 输入是透明覆盖层，不参与排版）；点击区在 .feed-date 上给到 36 */
   /* 工具条同排的分段/视图切换（概览·旅程、时间范围、表格·卡片）此前只有 32，
      与同排 chip 的 36 不一致，相邻目标间距仅 2px，手指容易点到隔壁。统一抬到 36；
      行内文字与表格单元格仍留 32（分层阈值见 mobile_parity 的 residue 断言）。 */

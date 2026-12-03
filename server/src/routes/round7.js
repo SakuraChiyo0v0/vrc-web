@@ -66,7 +66,7 @@ function myIntervals(rows, now) {
 const overlap = (a1, a2, b1, b2) => Math.max(0, Math.min(a2, b2) - Math.max(a1, b1));
 const minutes = (ms) => Math.max(0, Math.round(ms / 60000));
 
-export function registerRound7Routes(app, { db, T, iso }) {
+export function registerRound7Routes(app, { db, T, iso, profileArt }) {
   const at = (v) => (v === null || v === undefined ? null : isoOf(iso(v)));
 
   /* ───────── 76/78/79 常驻好友面板：区域 / 在线时长 / 分组计数 ───────── */
@@ -128,6 +128,13 @@ export function registerRound7Routes(app, { db, T, iso }) {
       };
     });
 
+    if (req.query.art === '1') {
+      profileArt?.warm(friends.filter(f => f.online).map(f => f.user_id));
+      for (const f of friends) {
+        const art = profileArt?.cached(f.user_id);
+        if (art?.frame || art?.nameplate) f.decorations = { frame: art.frame, nameplate: art.nameplate, plateStart: art.plateStart, plateEnd: art.plateEnd };
+      }
+    }
     const facets = {
       online: friends.filter((f) => f.online).length,
       favorite: friends.filter((f) => f.favorite).length,

@@ -123,6 +123,11 @@ try {
     const tb = document.querySelector('[data-testid="feed-toolbar"]');
     const tbKids = tb ? [...tb.children].map((c) => ({ cls: String(c.className), rect: r(c) })) : [];
     const tbRow = tbKids.map((k) => Math.round(k.rect.y + k.rect.h / 2));
+    // 124 工具条右侧：搜索框 34 高、右缘贴表格右缘；日期只是框内日历图标（无 mm/dd/yyyy 文本）
+    const sr = document.querySelector('.feed-search');
+    const dEl = document.querySelector('.feed-date');
+    const vEl = document.querySelector('.feed-views');
+    const sEl = document.querySelector('.feed-select select');
     return {
       panel: r(panel),
       table: tab ? r(tab) : null,
@@ -140,6 +145,10 @@ try {
       toolbarRowSpread: tbRow.length ? Math.max(...tbRow) - Math.min(...tbRow) : null,
       toolbarHasSelect: !!document.querySelector('.feed-select select'),
       toolbarHasSearch: !!document.querySelector('.feed-search input'),
+      toolbarHeights: [vEl, sEl, sr].map((e) => (e ? Math.round(e.getBoundingClientRect().height) : null)),
+      searchRightGap: sr && tab ? Math.round(tab.getBoundingClientRect().right - sr.getBoundingClientRect().right) : null,
+      dateH: dEl ? Math.round(dEl.getBoundingClientRect().height) : null,
+      dateText: dEl ? (dEl.textContent || '').trim() : null,
       rows: trs.length
     };
   });
@@ -161,6 +170,13 @@ try {
     `高 ${got.toolbar ? Math.round(got.toolbar.h) : '—'}`);
   check('工具条含类型下拉+搜索', `${got.toolbarHasSelect ? '类型' : '—'}+${got.toolbarHasSearch ? '搜索' : '—'}`,
     want.toolbar.join('+'), got.toolbarHasSelect && got.toolbarHasSearch);
+  // 124 真机量测（vrcx0-feed.png 工具条带）：视图切换/类型/搜索框同为 34 高，搜索框右缘贴表格右缘，
+  // 日期是框内一枚 24px 日历图标（不是 108px 的 mm/dd/yyyy 文本框）。
+  const th = got.toolbarHeights;
+  check('工具条控件等高', th.join('/'), '34/34/34', th.length === 3 && th.every((h) => h === 34));
+  check('搜索框右缘贴表格右缘', got.searchRightGap, 0, got.searchRightGap !== null && Math.abs(got.searchRightGap) <= 1);
+  check('日期只是图标', got.dateText ? `文本"${got.dateText}"` : `无文本 / ${got.dateH}px`, '无文本 / ≤26px',
+    got.dateText === '' && got.dateH !== null && got.dateH <= 26);
   check('无页脚', got.footer ? '有' : '无', want.table.footer ? '有' : '无', got.footer === want.table.footer);
 
   // 类型图标四类语义色：必须有 online/offline/location/profile，颜色两两不同

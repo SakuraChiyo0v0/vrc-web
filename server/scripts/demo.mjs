@@ -119,7 +119,7 @@ await ins(`insert into friend_session (id, user_id, started_at, ended_at, minute
   ['s_usr_xiaohong', 'usr_xiaohong', at(now - 24 * MIN), null, null, 'wrld_c:1~region(jp)', 'wrld_c', '夜の喫茶店', 'active']);
 await ins(`insert into friend (user_id, display_name, trust_level, platform, status, status_description, location, world_id, world_name, icon_url, is_favorite, updated_at)
            values (?,?,?,?,?,?,?,?,?,?,?,?)`,
-  ['usr_alice', 'Alice', 'system_trust_trusted', 'standalonewindows', 'active', '画图', 'wrld_a:1~hidden(usr_me)~region(jp)', 'wrld_a', 'Alpha Club', 'av_1', 1, at(now - MIN)]);
+  ['usr_alice', 'Alice', 'system_trust_trusted', 'standalonewindows', 'active', '画图', 'wrld_a:1~hidden(usr_me)~region(jp)', 'wrld_a', 'Alpha Club', 'demo-profile/portrait.svg', 1, at(now - MIN)]);
 await ins(`insert into friend (user_id, display_name, trust_level, platform, status, location, icon_url, is_favorite, updated_at)
            values (?,?,?,?,?,?,?,?,?)`,
   ['usr_bob', 'Bob', 'system_trust_known', 'android', 'offline', 'offline', 'av_2', 0, at(now - 5 * 60 * MIN)]);
@@ -333,6 +333,13 @@ for (const [id, type, uid, msg, mins, seen] of notif104) {
   await ins(`insert into notification (id, type, sender_user_id, message, created_at, seen) values (?,?,?,?,?,?)`,
     [id, type, uid, msg, at(now - mins * MIN), seen]);
 }
+// Optional, isolated real-art preview: copy one demo row with a real friend ID.
+const artPreviewId = process.env.VRC_ART_PREVIEW_ID;
+if (/^usr_[a-f0-9-]{36}$/i.test(artPreviewId ?? '')) {
+  await ins(`insert into friend (user_id, display_name, platform, status, location, icon_url, updated_at)
+             select ?, 'VRChat 装扮实测', platform, status, location, ?, updated_at from friend where user_id = 'usr_alice'`,
+    [artPreviewId, process.env.VRC_ART_PREVIEW_ICON ?? null]);
+}
 const counts = (await db.query(`select
   (select count(*) from friend) as friends,
   (select count(*) from self_event) as self_events,
@@ -349,7 +356,7 @@ console.log(`[demo] 种子 ${JSON.stringify(counts)}`);
 // 种子落盘后再起服务，探活失败/子进程退出直接报错，避免截到空态。
 const srv = spawn(process.execPath, ['src/index.js'], {
   cwd: path.join(ROOT, 'server'),
-  env: { ...process.env, VRC_DB_URL: dbUrl, PORT: String(port), VRC_INGEST_TOKEN: 'demo-token', VRC_ALERT_EMIT: '' },
+  env: { ...process.env, VRC_DB_URL: dbUrl, PORT: String(port), VRC_INGEST_TOKEN: 'demo-token', VRC_ALERT_EMIT: '', VRC_PROFILE_ART: process.env.VRC_PROFILE_ART ?? '0' },
   stdio: ['ignore', 'inherit', 'inherit'],
 });
 let childDead = null;

@@ -263,7 +263,26 @@ export default function FeedPage() {
       <div className="feed-search">
         <span aria-hidden="true">⌕</span>
         <input data-testid="feed-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索" />
-        <input data-testid="feed-day" type="date" value={day} onChange={(e) => setDay(e.target.value)} aria-label="日期" title="按日期筛选" />
+        {/* 124 真机日期只是搜索框右端一个日历图标（无 mm/dd/yyyy 文本框）：
+            原生 date 输入压成 24px 透明覆盖层，点击仍开原生选择器，筛选逻辑不变 */}
+        <label className="feed-date" data-active={!!day} title={day ? `按日期筛选：${day}` : '按日期筛选'}>
+          <span className="feed-date-ico" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+              <rect x="2.2" y="3.4" width="11.6" height="10.4" rx="1.6" />
+              <path d="M2.2 6.8h11.6M5.4 1.9v2.7M10.6 1.9v2.7" />
+            </svg>
+          </span>
+          <input
+            data-testid="feed-day"
+            className="feed-date-input"
+            type="date"
+            value={day}
+            onChange={(e) => setDay(e.target.value)}
+            onClick={(e) => e.currentTarget.showPicker?.()}
+            aria-label="按日期筛选"
+            title={day || '按日期筛选'}
+          />
+        </label>
       </div>
     </div>
   );

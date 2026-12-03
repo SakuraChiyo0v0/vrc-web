@@ -155,7 +155,16 @@ try {
   // —— 32 头像/缩略图接线（源码 + 构建产物） ——
   await check('32w', '图片代理接线', async () => {
     must(/export function imgUrl/.test(src('web/src/api.js')), 'api.js 没有 imgUrl()');
-    for (const f of ['web/src/pages/FriendsPage.jsx', 'web/src/components/FriendDrawer.jsx', 'web/src/components/WorldDrawer.jsx']) {
+    const friends = src('web/src/pages/FriendsPage.jsx');
+    const dialog = src('web/src/components/FriendDialog.jsx');
+    const decorations = src('web/src/components/ProfileDecorations.jsx');
+    for (const [label, source] of [['好友列表', friends], ['好友详情', dialog]]) {
+      must(/import \{[^}]*\bprofileAvatarUrl\b[^}]*\} from ['"][^'"]*ProfileDecorations\.jsx/.test(source), `${label}未引入头像代理`);
+    }
+    must(/src=\{profileAvatarUrl\(f\.icon_url\)\}/.test(friends), '好友列表头像未走代理');
+    must(/const icon = profileAvatarUrl\(p\?\.icon_url\)/.test(dialog), '好友详情头像未走代理');
+    must(/return demoAsset\.test\(url \?\? ''\) \? `\$\{BASE\}\$\{url\}` : imgUrl\(url\)/.test(decorations), '非演示头像未走 imgUrl');
+    for (const f of ['web/src/components/FriendDrawer.jsx', 'web/src/components/WorldDrawer.jsx']) {
       const s = src(f);
       must(/import \{[^}]*imgUrl/.test(s), `${f} 没 import imgUrl`);
       must(/imgUrl\(/.test(s), `${f} 没用 imgUrl()`);

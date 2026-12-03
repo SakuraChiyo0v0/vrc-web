@@ -23,7 +23,14 @@ import { buildCsv, exportIndex, isExportName, TABLES, toCsv } from '../lib/expor
 const CACHE_TTL_MS = 60_000;
 let searchCache = { at: 0, friends: [], worlds: [], players: [] };
 
-export function registerRound2Routes(app, { db, T, iso }) {
+export function registerRound2Routes(app, { db, T, iso, profileArt }) {
+  app.get('/api/friend/:id/decorations', async (req, reply) => {
+    const id = String(req.params.id);
+    const [friend] = await db.query(`select user_id from ${T('friend')} where user_id = ?`, [id]);
+    if (!friend) return reply.code(404).send({ decorations: null });
+    profileArt?.warm([id], true);
+    return reply.header('cache-control', 'no-store').send({ decorations: profileArt?.cached(id) ?? null, ready: profileArt?.ready(id) ?? true });
+  });
   const ONLINE = `location is not null and location not in ('offline','private','traveling')`;
   /** 105 拼音搜索在 JS 里过滤，线上判断用同一套语义 */
   const ONLINE_TEST = (f) => !!f.location && !['offline', 'private', 'traveling'].includes(String(f.location));

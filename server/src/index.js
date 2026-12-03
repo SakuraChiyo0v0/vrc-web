@@ -9,6 +9,7 @@ import { registerLibraryRoutes } from './routes/library.js';
 import { registerInsightRoutes } from './routes/insights.js';
 import { registerExtRoutes } from './routes/ext.js';
 import { registerShareRoutes } from './routes/share.js';
+import { createProfileArt } from './lib/profileArt.js';
 import { registerRound2Routes } from './routes/round2.js';
 import { registerRound3Routes } from './routes/round3.js';
 import { registerRound4Routes } from './routes/round4.js';
@@ -78,14 +79,15 @@ registerLibraryRoutes(app, { db, T, iso });
 registerInsightRoutes(app, { db, T, iso });
 registerExtRoutes(app, { db, T, iso });
 registerShareRoutes(app, { db, T, iso });
-registerRound2Routes(app, { db, T, iso });
+const profileArt = createProfileArt();
+registerRound2Routes(app, { db, T, iso, profileArt });
 // 搜索缓存启动即预热（2 秒左右），换取之后每次搜索都在 10ms 内
 try { await app.warmSearchCache(); } catch (e) { console.error('[search] 预热失败', e.message); }
 registerRound3Routes(app, { db, T, iso });
 registerRound4Routes(app, { db, T, iso });
 registerRound5Routes(app, { db, T, iso });
 registerRound6Routes(app, { db, T, iso });
-registerRound7Routes(app, { db, T, iso });
+registerRound7Routes(app, { db, T, iso, profileArt });
 registerRound18Routes(app, { db, T, iso });
 
 app.get('/api/health', async () => {

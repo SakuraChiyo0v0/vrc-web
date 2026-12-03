@@ -190,7 +190,7 @@ const measureFrame = () => {
   nav.scrollTop = nav.scrollHeight;
   const navRect = nav.getBoundingClientRect();
   const lastRect = last.getBoundingClientRect();
-  // 文本列：行内第二个 span 的左端相对行左端（顶层/二级同为 30 = 图标列 14 + gap 8 + 行内 padding 8）
+  // 文本列：行内第二个 span 的左端相对行左端（顶层/二级同为 34 = 图标列 16 + gap 10 + 行内 padding 8）
   const textCol = (el) => {
     const b = el?.querySelectorAll('span')?.[1]?.getBoundingClientRect();
     return b ? Math.round(b.left - el.getBoundingClientRect().left) : null;
@@ -332,8 +332,10 @@ const assertNav = (view, got, width, p = '') => {
   check(view, `${p}sidebar.w`, Math.round(got.sidebar.w), wide ? 277 : 214, Math.abs(got.sidebar.w - (wide ? 277 : 214)) <= 1);
   check(view, `${p}nav.top_h`, got.topH.join(','), '36', got.topH.length === 1 && got.topH[0] === 36);
   check(view, `${p}nav.sub_h`, got.subH.join(','), '31', got.subH.length === 1 && got.subH[0] === 31);
-  check(view, `${p}nav.text_col`, `top+${got.textTop} / sub+${got.textSub}`, '30±1 / 30±1',
-    got.textTop !== null && Math.abs(got.textTop - 30) <= 1 && got.textSub !== null && Math.abs(got.textSub - 30) <= 1);
+  // 基准随图标列 14→16（docs/ref/vrcx0-spec.json chrome.nav.icon_size=16）上调 4：
+  // 真机截图 x 含 6px 窗口留白（侧栏 left=6），文字左端 51 → inner 45；我们 8+16+10=34 相对行左 + 行左 10 = 44，差 1px。
+  check(view, `${p}nav.text_col`, `top+${got.textTop} / sub+${got.textSub}`, '34±1 / 34±1',
+    got.textTop !== null && Math.abs(got.textTop - 34) <= 1 && got.textSub !== null && Math.abs(got.textSub - 34) <= 1);
   // 装不下时必须靠滚动（scrollHeight > clientHeight），且滚到底最后一项完整可见
   check(view, `${p}nav.scrollable`, `${got.navOverflow}px`, '≥0 且滚到底可见末项',
     got.navOverflow >= 0 && got.lastBottom <= got.navBottom + 1);

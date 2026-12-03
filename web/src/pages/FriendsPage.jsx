@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { api, imgUrl } from '../api.js';
+import { api } from '../api.js';
+import { DecorationImage, NameplateArt, profileAvatarUrl, profileDecorations } from '../components/ProfileDecorations.jsx';
 import { useDrawer } from '../components/drawers.jsx';
 import UserHoverCard from '../components/UserHoverCard.jsx';
 import Skeleton from '../components/Skeleton.jsx';
@@ -11,13 +12,9 @@ import { matchText } from '../lib/pinyin.js';
 import { usePref, useSort } from '../lib/prefs.js';
 import { SORT_COLUMNS, sortRows } from '../lib/sort.js';
 
-const STATUS_COLOR = {
-  active: 'var(--status-active)',
-  'join me': 'var(--status-joinme)',
-  'ask me': 'var(--status-askme)',
-  busy: 'var(--status-busy)',
-  offline: 'var(--status-offline)'
-};
+/* 真机裁图 docs/ref/vrcx0-locations.png：在线好友头像角标一律绿点（#2ed319），
+ * 具体状态（join me/ask me/busy）只体现在状态文案里，不换角标颜色。
+ * 之前按 status 上色，演示库里的 active 会显示黄点、join me 显示蓝点，与真机整排绿点不符。 */
 
 /** 78 顶部标签：顺序与 VRCX-0 真机一致，计数来自 /api/roster facets */
 const TABS = [
@@ -38,17 +35,18 @@ function dur(m) {
 }
 
 function Avatar({ f }) {
-  const color = STATUS_COLOR[f.status] ?? 'var(--status-offline)';
+  const color = f.online ? 'var(--status-badge-online)' : 'var(--status-offline)';
   return (
     <span className="avatar">
       {f.icon_url ? (
         <img
-          src={imgUrl(f.icon_url)}
+          src={profileAvatarUrl(f.icon_url)}
           alt=""
           loading="lazy"
           onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
         />
       ) : null}
+      <DecorationImage src={profileDecorations(f)?.frame} className="profile-avatar-frame" />
       <span className="dot" style={{ background: color }} />
     </span>
   );
@@ -122,7 +120,7 @@ export default function FriendsPage() {
   const { openFriend } = useDrawer();
   const { data, isLoading } = useQuery({
     queryKey: ['roster'],
-    queryFn: () => api('roster'),
+    queryFn: () => api('roster?art=1'),
     refetchInterval: 30_000
   });
 
@@ -165,44 +163,32 @@ export default function FriendsPage() {
   return (
     <div className="p-4">
       {/* 真机工具栏：左侧网格/列表切换 + 一排可点标签，右侧搜索 */}
-      <div className="mb-2 flex flex-wrap items-center gap-1.5">
-        <button
-          className="chip"
-          data-view="grid"
-          aria-pressed={view === 'grid'}
-          title="网格视图（按所在世界分栏）"
-          onClick={() => setView('grid')}
-        >
-          ▦
-        </button>
-        <button
-          className="chip"
-          data-view="list"
-          aria-pressed={view === 'list'}
-          title="列表视图（紧凑行）"
-          onClick={() => setView('list')}
-        >
-          ☷
-        </button>
-        {TABS.map(([key, label]) => (
-          <button
-            key={key}
-            className="chip"
-            data-active={tab === key}
-            data-facet={key}
-            onClick={() => setTab(key)}
-          >
-            {label} <span className="tabular-nums opacity-70">{facets[key] ?? 0}</span>
+      <div className="loc-toolbar">
+        <div className="loc-view-switch" role="group" aria-label="视图">
+          <button className="chip" data-view="grid" aria-pressed={view === 'grid'} aria-label="网格视图" title="网格视图" onClick={() => setView('grid')}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeLinejoin="round">
+              <path d="M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z" />
+            </svg>
           </button>
-        ))}
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="搜索好友"
-          aria-label="搜索好友"
-          className="ml-auto h-8 min-w-0 rounded-lg border px-2.5 text-[12px] outline-none"
-          style={{ borderColor: 'var(--stroke-subtle)', background: 'var(--surface-panel)', color: 'var(--content-primary)', width: 220 }}
-        />
+          <button className="chip" data-view="list" aria-pressed={view === 'list'} aria-label="列表视图" title="列表视图" onClick={() => setView('list')}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round">
+              <path d="M2.5 4h1m2.5 0h7.5m-11 4h1m2.5 0h7.5m-11 4h1m2.5 0h7.5" />
+            </svg>
+          </button>
+        </div>
+        <div className="loc-facets" role="group" aria-label="好友筛选">
+          {TABS.map(([key, label]) => (
+            <button key={key} className="chip" data-active={tab === key} data-facet={key} aria-pressed={tab === key} onClick={() => setTab(key)}>
+              {label} <span className="tabular-nums">{facets[key] ?? 0}</span>
+            </button>
+          ))}
+        </div>
+        <label className="loc-search">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round">
+            <circle cx="7" cy="7" r="4" /><path d="m10 10 3 3" />
+          </svg>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索好友" aria-label="搜索好友" />
+        </label>
         {/* 103 导出跟随当前 tab + 搜索 + 排序 */}
         <button
           className="chip"
@@ -289,7 +275,7 @@ export default function FriendsPage() {
                 </div>
                 <div className="flex flex-col p-1">
                   {g.rows.map((f) => (
-                    <div key={f.user_id} className="friend-row" data-user={f.user_id} onClick={() => openFriend(f.user_id)}>
+                    <div key={f.user_id} className="friend-row" data-user={f.user_id} data-nameplate={profileDecorations(f)?.nameplate ? true : undefined} onClick={() => openFriend(f.user_id)}>
                       <UserHoverCard id={f.user_id}>
                         <Avatar f={f} />
                       </UserHoverCard>
@@ -304,6 +290,7 @@ export default function FriendsPage() {
                       <span className={`fr-reg${f.region ? ' reg' : ''}`}>{f.region ? String(f.region).toUpperCase() : ''}</span>
                       <span className="fr-plat">{f.platform ? <Platform p={f.platform} /> : null}</span>
                       <span className="fr-dur tabular-nums">{f.online ? dur(f.online_minutes) : ''}</span>
+                      <NameplateArt art={profileDecorations(f)} />
                     </div>
                   ))}
                 </div>

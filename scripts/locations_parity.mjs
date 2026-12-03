@@ -319,6 +319,58 @@ try {
     check('私人房间折叠', '本次数据无', '有则验', true, '无在线私人房间，跳过');
   }
 
+  /* 视觉证据（真机 docs/ref/vrcx0-locations.png 像素量测，见 cache/r46/ref-card-*.png）：
+   *  - 内容面板 #ffffff、卡片 #fbfbfb（同色会让卡片只剩 1px 边框可辨）
+   *  - 卡片外框 220 宽、间距 228 → 间隙 8（y569 六卡行 302/530/758/986/1214/1442）
+   *  - 在线角标一律实心 #68d043（y552–561 十行纯色），离线灰；外径 14 = 实心 10 + 2px 白环
+   */
+  const vis = await page.evaluate(() => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+    const ctx = cv.getContext('2d');
+    const rgb = (el) => {   // computed 可能是 oklch(...)，落成像素再读回 rgb
+      ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = getComputedStyle(el).backgroundColor; ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+      return `rgb(${r}, ${g}, ${b})`;
+    };
+    const cards = [...document.querySelectorAll('.loc-card')];
+    const dots = cards.map((c) => {
+      const d = c.querySelector('.avatar .dot');
+      const r = d?.getBoundingClientRect();
+      return { on: c.getAttribute('data-online'), bg: d ? rgb(d) : null, w: r ? Math.round(r.width) : 0 };
+    });
+    return {
+      panel: rgb(document.querySelector('.workspace')),
+      card: rgb(cards[0] || document.body),
+      gap: getComputedStyle(document.querySelector('.loc-grid')).gap,
+      dots
+    };
+  });
+  // 离线角标单独量：在线 tab 下离线卡不渲染
+  await page.click('.loc-facets [data-facet="offline"]');
+  await page.waitForTimeout(350);
+  const offDot = await page.evaluate(() => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+    const ctx = cv.getContext('2d');
+    const d = [...document.querySelectorAll('.loc-card .avatar .dot')];
+    const bg = (el) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = getComputedStyle(el).backgroundColor; ctx.fillRect(0, 0, 1, 1); const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data; return `rgb(${r}, ${g}, ${b})`; };
+    return { n: d.length, colors: [...new Set(d.map(bg))] };
+  });
+  await page.click('.loc-facets [data-facet="online"]');
+  await page.waitForTimeout(300);
+  const onlineDots = vis.dots.filter((d) => d.on === '1');
+  const offlineDots = vis.dots.filter((d) => d.on === '0');
+  const BADGE_GREEN = 'rgb(104, 208, 67)';
+  const BADGE_GRAY = 'rgb(115, 127, 141)';
+  check('面板白/卡片浅灰异色', `${vis.panel} / ${vis.card}`, '#fff / #fbfbfb',
+    vis.panel === 'rgb(255, 255, 255)' && vis.card === 'rgb(251, 251, 251)');
+  check('卡片间隙', vis.gap, '8px', vis.gap === '8px');
+  check('在线角标统一绿', `${onlineDots.length} 张 / 异色 ${onlineDots.filter((d) => d.bg !== BADGE_GREEN).length}`,
+    '全部 rgb(104,208,67)', onlineDots.length > 0 && onlineDots.every((d) => d.bg === BADGE_GREEN));
+  check('离线角标灰', `${offDot.n} 张 / ${offDot.colors.join(' ')}`,
+    '全部 rgb(115,127,141)', offDot.n > 0 && offDot.colors.length === 1 && offDot.colors[0] === BADGE_GRAY);
+  check('角标外径 14(10 实心+2 白环)', onlineDots.length ? `${onlineDots[0].w}px` : '—', '14',
+    onlineDots.length > 0 && onlineDots[0].w === 14);
+
   if (!NEG) fs.writeFileSync(OUT, JSON.stringify({
     base: BASE, viewport: VIEWPORT, at: new Date().toISOString(),
     ref: 'docs/ref/vrcx0-spec.json#friends_locations',

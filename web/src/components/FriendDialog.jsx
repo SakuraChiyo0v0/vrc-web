@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { api, imgUrl } from '../api.js';
+import { DecorationImage, profileAvatarUrl, profileDecorations } from './ProfileDecorations.jsx';
 
 /**
  * 好友详情：对齐 VRCX-0 的「大模态工作台」——左资料栏 + 右侧水平 tab + 双列卡片。
@@ -53,6 +55,17 @@ export default function FriendDialog({ id, onClose }) {
   }, [onClose]);
 
   const p = data?.profile;
+  const { data: appearance } = useQuery({
+    queryKey: ['profile-art', id], queryFn: () => api(`friend/${encodeURIComponent(id)}/decorations`),
+    enabled: /^usr_[a-f0-9-]{36}$/i.test(id) && p?.user_id === id,
+    refetchInterval: query => query.state.data?.ready ? false : 5_000,
+  });
+  const art = profileDecorations({ ...p, decorations: appearance?.decorations });
+  const banner = art?.banner || art?.background;
+  const backdrop = art?.gradientTop && art?.gradientBottom ? `linear-gradient(${art.gradientTop}, ${art.gradientBottom})` : undefined;
+  const icon = profileAvatarUrl(p?.icon_url);
+  const [failedIcon, setFailedIcon] = useState(null);
+  const showIcon = icon && icon !== failedIcon;
   const counts = data?.counts ?? {};
   const worlds = data?.worlds ?? [];
   const events = data?.events ?? [];
@@ -69,14 +82,18 @@ export default function FriendDialog({ id, onClose }) {
       <div className="fd-card" role="dialog" aria-label="好友详情">
         <button type="button" className="fd-close" title="关闭 (Esc)" onClick={onClose}>✕</button>
         {/* ── 左：资料栏 ── */}
-        <aside className="fd-left">
-          <div className="fd-cover">
-            {p?.icon_url ? <img src={imgUrl(p.icon_url)} alt="" /> : null}
+        <aside className="fd-left" data-profile-art={art ? true : undefined} style={{ '--profile-background': backdrop }}>
+          <DecorationImage src={art?.texture} className="profile-texture" lazy={false} />
+          <div className="fd-cover" data-profile-cover={art ? true : undefined} style={{ background: art?.bannerColor }}>
+            {showIcon && !banner && !art?.bannerColor ? <img src={icon} alt="" onError={() => setFailedIcon(icon)} /> : null}
+            <DecorationImage src={banner} className="profile-dialog-cover" lazy={false} />
+            <DecorationImage src={art?.effect} className="profile-dialog-effect" lazy={false} />
           </div>
-          <div className="fd-avatar">
-            {p?.icon_url
-              ? <img src={imgUrl(p.icon_url)} alt="" />
+          <div className="fd-avatar" data-framed={art?.frame ? true : undefined}>
+            {showIcon
+              ? <img src={icon} alt="" onError={() => setFailedIcon(icon)} />
               : <span>{(p?.display_name ?? '?').slice(0, 1).toUpperCase()}</span>}
+            <DecorationImage src={art?.frame} className="profile-avatar-frame" lazy={false} />
             <i data-s={p?.status} />
           </div>
 

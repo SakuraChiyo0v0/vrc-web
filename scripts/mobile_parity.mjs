@@ -463,11 +463,24 @@ for (const [page, w, h] of [
     return {
       n: els.length,
       min: els.length ? Math.min(...els.map((el) => parseFloat(getComputedStyle(el).fontSize))) : null,
-      date: (() => { const d = document.querySelector("input[type='date']"); if (!d) return null; const b = d.getBoundingClientRect(); return { w: Math.round(b.width), scroll: d.scrollWidth, client: d.clientWidth }; })(),
+      date: (() => {
+        const d = document.querySelector("input[type='date']");
+        if (!d) return null;
+        const b = d.getBoundingClientRect();
+        const wrap = d.closest('.feed-date');
+        const svg = wrap && wrap.querySelector('svg');
+        return {
+          w: Math.round(b.width), client: d.clientWidth,
+          ico: svg ? Math.round(svg.getBoundingClientRect().width) : 0,
+          op: getComputedStyle(d).opacity,
+        };
+      })(),
     };
   });
   check(`${page}@${w}x${h}`, '输入框字号≥16（iOS 不放大）', r.min == null ? 'n/a' : `${r.min}px ×${r.n}`, '≥16px', r.min == null || r.min >= 16);
-  check(`${page}@${w}x${h}`, '日期框容得下 16px 文本', r.date ? `${r.date.w}px 内宽 ${r.date.client}` : 'n/a', 'clientWidth≥96', !r.date || r.date.client >= 96);
+  // 日期控件按真机（docs/ref/vrcx0-feed.png 工具条内仅一枚 25px 日历图标，无 mm/dd/yyyy 文本）收成图标按钮：
+  // 透明 input[type=date] 覆盖在图标上，点击仍开原生选择器；故这里断言「图标按钮」而不是「能容下 16px 文本」。
+  check(`${page}@${w}x${h}`, '日期为日历图标按钮（无文本日期框）', r.date ? `${r.date.w}px 图标 ${r.date.ico}px 输入不透明度 ${r.date.op}` : 'n/a', '24–44px 且图标≥14 且输入透明', !r.date || (r.date.w >= 24 && r.date.w <= 44 && r.date.ico >= 14 && r.date.op === '0'));
   await tab.close();
 }
 

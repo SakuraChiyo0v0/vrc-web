@@ -32,7 +32,9 @@ function allowed(u, extra) {
   try { p = new URL(u); } catch { return false; }
   const host = p.hostname.toLowerCase();
   if (extra.includes(host)) return p.protocol === 'http:' || p.protocol === 'https:';
-  return p.protocol === 'https:' && VRCHAT_HOST.test(host);
+  return p.origin === 'https://assets.vrchat.com'
+    ? /^\/www\/profile_decorations\/profile_backgrounds\/[A-Za-z0-9_]+\.png$/.test(p.pathname)
+    : p.protocol === 'https:' && VRCHAT_HOST.test(host);
 }
 
 /** 只有 api.vrchat.cloud 需要登录 cookie；签名 CDN 不要带，免得把登录态漏出去 */
@@ -58,12 +60,13 @@ export function registerRound3Routes(app, { db, T, iso }) {
   /** 逐跳跟重定向：每一跳都过 allowlist，最多 MAX_HOPS 跳 */
   async function fetchImage(url) {
     let current = url;
+    const signal = AbortSignal.timeout(10_000);
     for (let hop = 0; hop <= MAX_HOPS; hop++) {
       const u = new URL(current);
       const headers = { 'user-agent': UA, accept: 'image/*' };
       const cookie = cookieFor(u.hostname.toLowerCase());
       if (cookie) headers.cookie = cookie;
-      const r = await fetch(current, { headers, redirect: 'manual' });
+      const r = await fetch(current, { headers, redirect: 'manual', signal });
       if (r.status >= 300 && r.status < 400) {
         const loc = r.headers.get('location');
         const next = loc ? new URL(loc, current).href : null;

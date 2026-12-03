@@ -54,7 +54,7 @@ function NavItem({ item, page, onNavigate, depth = 0 }) {
       data-nav-id={item.id}
       className="nav-item w-full text-left"
     >
-      <span className="nav-icon w-3.5">{NAV_ICON[item.id] ?? NAV_ICON.overview}</span>
+      <span className="nav-icon w-4">{NAV_ICON[item.id] ?? NAV_ICON.overview}</span>
       <span className="truncate">{item.label}</span>
     </button>
   );
@@ -74,7 +74,7 @@ function NavFolder({ item, page, onNavigate }) {
         aria-expanded={open}
         className="nav-item w-full text-left"
       >
-        <span className="nav-icon w-3.5">{NAV_ICON[item.id] ?? NAV_ICON.overview}</span>
+        <span className="nav-icon w-4">{NAV_ICON[item.id] ?? NAV_ICON.overview}</span>
         <span className="truncate">{item.label}</span>
         <svg className="nav-chevron ml-auto" data-open={open ? 'true' : 'false'} viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3.5L10.5 8 6 12.5" /></svg>
       </button>
@@ -177,7 +177,7 @@ export default function Sidebar({ page, onNavigate, me, open = false, onClose, o
           className="nav-item w-full text-left"
           title="收起导航栏"
         >
-          <span className="nav-icon w-3.5">{NAV_ICON.collapse}</span>
+          <span className="nav-icon w-4">{NAV_ICON.collapse}</span>
           <span className="truncate">收起导航栏</span>
         </button>
       </div>

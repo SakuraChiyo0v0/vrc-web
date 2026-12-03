@@ -1,5 +1,5 @@
 /**
- * 侧栏导航图标：14px 线性矢量，路径按 VRCX-0 侧栏截图里的形状手写。
+ * 侧栏导航图标：16px 线性矢量，路径按 VRCX-0 侧栏截图里的形状手写。
  *
  * 为什么不用字体字符：第 32 轮实测 `⧉`(U+29C9) 在 Chromium 字体链里缺字 —— 渲染成 6.6px 的
  * 豆腐框（与 U+E000 私有区同宽），「遇到过的玩家」整行图标变方框。同类问题在动态页类型列
@@ -7,7 +7,7 @@
  */
 const Svg = ({ children }) => (
   <svg
-    className="nav-glyph" viewBox="0 0 16 16" width="14" height="14"
+    className="nav-glyph" viewBox="0 0 16 16" width="16" height="16"
     aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
     strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"
   >
