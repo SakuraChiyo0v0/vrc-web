@@ -1695,20 +1695,21 @@ html[data-phone='1'] #root {
   html[data-kb='1'] .world-head { display: none; }
 }
 
-/* 好友位置：按 VRCX-0 原版单列卡片（566px 截图量得：行高 78、间距 12、头像 52、圆角 12） */
+/* 好友位置：对照 VRCX-0 FriendLocationCard（Card=surface+border，名片作为整卡背景层） */
 .loc-grid { display: flex !important; flex-direction: column !important; gap: 12px; }
 .loc-card {
   position: relative; isolation: isolate; min-height: 78px; height: 78px;
   padding: 12px 14px; border-radius: 12px; box-shadow: none !important;
   background: var(--surface-raised);
 }
-.loc-card::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background-image: var(--row-art); background-size: cover; background-position: center;
-  filter: blur(6px) saturate(1.1); opacity: .55;
+.loc-card { background: var(--surface-panel); border: 1px solid var(--stroke-default); }
+/* 原版把名片整张铺在卡片里当背景（不是世界缩略图） */
+.loc-card > .profile-nameplate {
+  inset: 0; width: 100%; opacity: .92; mask-image: none; z-index: -2; border-radius: inherit;
 }
+.loc-card > .profile-nameplate .profile-nameplate-image { object-position: right center; }
 .loc-card::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background: color-mix(in oklch, var(--surface-panel) 55%, transparent);
 }
 .loc-card .avatar { width: 52px !important; height: 52px !important; }
