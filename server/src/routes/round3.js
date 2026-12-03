@@ -11,6 +11,8 @@
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
+import tls from 'node:tls';
 import { checkCollectorStale } from '../lib/alerts.js';
 import { createImgCache } from '../lib/imgCache.js';
 
@@ -57,6 +59,41 @@ export function registerRound3Routes(app, { db, T, iso }) {
 
   const keyOf = (u) => crypto.createHash('sha256').update(u).digest('hex');
 
+
+/** 容器直连不了 assets.vrchat.com：白名单域名改走 mihomo 的 CONNECT 隧道（不依赖第三方库） */
+function fetchViaProxy(url, extra) {
+  if (!allowed(url, extra)) return Promise.reject(new Error('代理回退只允许白名单域名'));
+  const u = new URL(url);
+  if (u.protocol !== 'https:') return Promise.reject(new Error('代理回退只支持 https'));
+  const proxy = new URL(process.env.VRC_IMG_PROXY || 'http://mihomo:7890');
+  return new Promise((resolve, reject) => {
+    const connect = http.request({ host: proxy.hostname, port: Number(proxy.port) || 7890, method: 'CONNECT', path: `${u.hostname}:443`, headers: { host: `${u.hostname}:443` }, timeout: 15_000 });
+    connect.on('connect', (res, socket) => {
+      if (res.statusCode !== 200) { socket.destroy(); return reject(new Error(`代理拒绝 ${res.statusCode}`)); }
+      const req = http.request({
+        method: 'GET', path: u.pathname + u.search,
+        createConnection: () => tls.connect({ socket, servername: u.hostname }),
+        headers: { host: u.hostname, 'user-agent': UA, accept: 'image/*' }, timeout: 15_000,
+      });
+      req.on('response', (r) => {
+        const ct = r.headers['content-type'] ?? '';
+        if (r.statusCode !== 200) { r.resume(); return reject(new Error(`上游 ${r.statusCode}`)); }
+        if (!ct.startsWith('image/')) { r.resume(); return reject(new Error(`上游不是图片：${ct || '无 content-type'}`)); }
+        const chunks = []; let size = 0;
+        r.on('data', (c) => { size += c.length; if (size > MAX_BYTES) { r.destroy(); reject(new Error('图片太大')); } else chunks.push(c); });
+        r.on('end', () => resolve({ ct, buf: Buffer.concat(chunks) }));
+        r.on('error', reject);
+      });
+      req.on('error', reject);
+      req.on('timeout', () => { req.destroy(); reject(new Error('代理请求超时')); });
+      req.end();
+    });
+    connect.on('error', reject);
+    connect.on('timeout', () => { connect.destroy(); reject(new Error('连接代理超时')); });
+    connect.end();
+  });
+}
+
   /** 逐跳跟重定向：每一跳都过 allowlist，最多 MAX_HOPS 跳 */
   async function fetchImage(url) {
     let current = url;
@@ -66,7 +103,14 @@ export function registerRound3Routes(app, { db, T, iso }) {
       const headers = { 'user-agent': UA, accept: 'image/*' };
       const cookie = cookieFor(u.hostname.toLowerCase());
       if (cookie) headers.cookie = cookie;
-      const r = await fetch(current, { headers, redirect: 'manual', signal });
+      let r;
+      try { r = await fetch(current, { headers, redirect: 'manual', signal }); }
+      catch (error) {
+        // 直连不通（容器无外网）：白名单域名走代理再取一次
+        const hit = await fetchViaProxy(current, extra).catch(() => null);
+        if (hit) return hit;
+        throw error;
+      }
       if (r.status >= 300 && r.status < 400) {
         const loc = r.headers.get('location');
         const next = loc ? new URL(loc, current).href : null;
