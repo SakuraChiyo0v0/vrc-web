@@ -45,12 +45,19 @@ const SPRITE_COLS = 12;   // VRChat 的装饰精灵图固定 12 列，行数 = c
 export function SpriteArt({ anim, src, className, lazy = true }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
+  const [reduce, setReduce] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq) return undefined;
+    const on = () => setReduce(mq.matches);
+    mq.addEventListener?.('change', on);
+    return () => mq.removeEventListener?.('change', on);
+  }, []);
   const frames = anim?.frames || 0;
   const url = anim?.url ? imgUrl(anim.url) : null;
 
   useEffect(() => {
     if (!url || frames < 2) return undefined;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const canvas = ref.current;
     if (reduce || !canvas) return undefined;
     let raf = 0, visible = true, dead = false;
@@ -82,9 +89,9 @@ export function SpriteArt({ anim, src, className, lazy = true }) {
     const onHide = () => (document.hidden ? stop() : kick());
     document.addEventListener('visibilitychange', onHide);
     return () => { dead = true; stop(); io.disconnect(); document.removeEventListener('visibilitychange', onHide); };
-  }, [url, frames, anim?.fps]);
+  }, [url, frames, anim?.fps, reduce]);
 
-  if (!url || frames < 2) return src ? <DecorationImage src={src} className={className} lazy={lazy} /> : null;
+  if (!url || frames < 2 || reduce) return src ? <DecorationImage src={src} className={className} lazy={lazy} /> : null;
   return <canvas ref={ref} aria-hidden="true" data-sprite={frames}
     className={`profile-decoration profile-sprite ${className}${ready ? '' : ' is-loading'}`} />;
 }
