@@ -24,9 +24,12 @@ const assertFrameCentered = async (parent, portrait) => {
   }
 };
 try {
-  for (const width of [1440, 390]) {
-    const page = await browser.newPage({ viewport: { width, height: 870 }, reducedMotion: 'reduce' });
+  for (const width of [390, 1440, 3840]) for (const theme of ['light', 'dark']) {
+    const label = `${width}-${theme}`;
+    const page = await browser.newPage({ viewport: { width, height: width === 3840 ? 2160 : 870 }, reducedMotion: 'reduce' });
+    await page.addInitScript(value => localStorage.setItem('vrc-theme', value), theme);
     await page.goto(`${base}/#/friends`);
+    await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: 'attached' });
     await page.getByRole('button', { name: '列表视图' }).click();
     const row = page.locator('.friend-row[data-user=usr_alice]');
     await row.waitFor();
@@ -50,16 +53,18 @@ try {
       };
     });
     assert.deepEqual(plate, { clipped: true, unchanged: true, ignoresClicks: true });
-    await row.screenshot({ path: `${out}/nameplate-${width}.png` });
+    await row.screenshot({ path: `${out}/nameplate-${label}.png` });
     await row.click();
     const dialog = page.getByRole('dialog', { name: '好友详情' });
     const head = dialog.locator('.fd-left[data-profile-art]');
     await head.waitFor();
-    assert.equal(await decoded(head.locator('img')), 3, 'portrait, frame, cover');
+    for (const layer of ['.fd-avatar > img:not(.profile-decoration)', '.profile-avatar-frame', '.profile-dialog-cover', '.profile-dialog-effect', '.profile-texture']) {
+      assert.equal(await decoded(head.locator(layer)), 1, `${layer} decodes independently`);
+    }
     await assertFrameCentered(head, '.fd-avatar > img:not(.profile-decoration)');
     const box = await dialog.boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= width + 1);
-    await dialog.screenshot({ path: `${out}/profile-${width}.png` });
+    await dialog.screenshot({ path: `${out}/profile-${label}.png` });
     await dialog.getByTitle('关闭 (Esc)').click();
     await page.locator('.friend-row[data-user=usr_carol]').click();
     await dialog.getByText('当前状态', { exact: true }).waitFor();
@@ -73,7 +78,37 @@ try {
     assert.equal(await decoded(row.locator('.avatar > img:not(.profile-decoration)')), 1, 'portrait survives a frame failure');
     await row.locator('.profile-avatar-frame').waitFor({ state: 'detached' });
     assert.equal(await decoded(row.locator('.profile-nameplate-image')), 1, 'nameplate survives a frame failure');
-    console.log(`${width}px: decoration geometry, ordinary profile and missing-frame fallback passed`);
+    await page.unroute('**/demo-profile/frame.svg');
+    for (const [asset, absent] of [
+      ['nameplate', '.profile-nameplate-image'], ['background', '.profile-dialog-cover'],
+      ['effect', '.profile-dialog-effect'], ['texture', '.profile-texture'],
+    ]) {
+      const pattern = `**/demo-profile/${asset}.svg`;
+      let failed = 0;
+      await page.route(pattern, route => { failed++; return route.abort(); });
+      await page.reload();
+      if (!await row.isVisible()) await page.getByRole('button', { name: '列表视图' }).click();
+      await row.waitFor();
+      await row.getByText('Alice', { exact: true }).waitFor();
+      assert.equal(await decoded(row.locator('.avatar > img:not(.profile-decoration)')), 1);
+      await assertFrameCentered(row, '.avatar > img:not(.profile-decoration)');
+      if (asset === 'nameplate') await row.locator(absent).waitFor({ state: 'detached' });
+      else assert.equal(await decoded(row.locator('.profile-nameplate-image')), 1);
+      await row.click();
+      await head.waitFor();
+      await head.locator('.fd-namepill').getByText('Alice', { exact: true }).waitFor();
+      for (const layer of ['.fd-avatar > img:not(.profile-decoration)', '.profile-avatar-frame', '.profile-dialog-cover', '.profile-dialog-effect', '.profile-texture']) {
+        if (layer === absent) await head.locator(layer).waitFor({ state: 'detached' });
+        else assert.equal(await decoded(head.locator(layer)), 1, `${layer} survives a ${asset} failure`);
+      }
+      assert.ok(failed > 0, `the ${asset} request was actually intercepted`);
+      await dialog.getByRole('button', { name: /创建的世界/ }).click();
+      assert.equal(await dialog.getByRole('button', { name: /创建的世界/ }).getAttribute('data-on'), 'true');
+      await dialog.getByTitle('关闭 (Esc)').click();
+      await dialog.waitFor({ state: 'detached' });
+      await page.unroute(pattern);
+    }
+    console.log(`${width}px: geometry, ordinary profile, and 5 independent asset failures passed`);
     await page.close();
   }
 } finally { await browser.close(); }

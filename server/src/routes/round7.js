@@ -129,10 +129,10 @@ export function registerRound7Routes(app, { db, T, iso, profileArt }) {
     });
 
     if (req.query.art === '1') {
-      profileArt?.warm(friends.filter(f => f.online).map(f => f.user_id));
+      profileArt?.warm(friends.map(f => f.user_id));
       for (const f of friends) {
         const art = profileArt?.cached(f.user_id);
-        if (art?.frame || art?.nameplate) f.decorations = { frame: art.frame, nameplate: art.nameplate, plateStart: art.plateStart, plateEnd: art.plateEnd };
+        if (art?.frame || art?.nameplate) f.decorations = { frame: art.frame, nameplate: art.nameplate, plateStart: art.plateStart, plateEnd: art.plateEnd, nameplateAnim: art.nameplateAnim };
       }
     }
     const facets = {

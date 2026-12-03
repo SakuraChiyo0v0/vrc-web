@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api, imgUrl } from '../api.js';
-import { DecorationImage, profileAvatarUrl, profileDecorations } from './ProfileDecorations.jsx';
+import { DecorationImage, profileAvatarUrl, profileDecorations, SpriteArt } from './ProfileDecorations.jsx';
 
 /**
  * 好友详情：对齐 VRCX-0 的「大模态工作台」——左资料栏 + 右侧水平 tab + 双列卡片。
@@ -87,13 +87,13 @@ export default function FriendDialog({ id, onClose }) {
           <div className="fd-cover" data-profile-cover={art ? true : undefined} style={{ background: art?.bannerColor }}>
             {showIcon && !banner && !art?.bannerColor ? <img src={icon} alt="" onError={() => setFailedIcon(icon)} /> : null}
             <DecorationImage src={banner} className="profile-dialog-cover" lazy={false} />
-            <DecorationImage src={art?.effect} className="profile-dialog-effect" lazy={false} />
+            <SpriteArt anim={art?.effectAnim} src={art?.effect} className="profile-dialog-effect" lazy={false} />
           </div>
           <div className="fd-avatar" data-framed={art?.frame ? true : undefined}>
             {showIcon
               ? <img src={icon} alt="" onError={() => setFailedIcon(icon)} />
               : <span>{(p?.display_name ?? '?').slice(0, 1).toUpperCase()}</span>}
-            <DecorationImage src={art?.frame} className="profile-avatar-frame" lazy={false} />
+            <SpriteArt anim={art?.frameAnim} src={art?.frame} className="profile-avatar-frame" lazy={false} />
             <i data-s={p?.status} />
           </div>
 

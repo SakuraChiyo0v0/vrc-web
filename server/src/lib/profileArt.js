@@ -65,8 +65,15 @@ export function createProfileArt({ enabled = process.env.VRC_PROFILE_ART !== '0'
     if (cached && cached.until > Date.now()) return cached.value;
     const data = await request(`/inventory/template/${id}`);
     const m = data?.metadata;
-    const asset = Array.isArray(m?.assets) ? m.assets.find(a => a.type === 'base') : null;
-    const value = { url: image(asset?.url), start: color(m?.gradientStart), end: color(m?.gradientEnd) };
+    const list = Array.isArray(m?.assets) ? m.assets : [];
+    const asset = list.find(a => a.type === 'base') ?? null;
+    const anim = list.find(a => a.type === 'mainAnimation' && a.frameCount > 1) ?? null;
+    const value = {
+      url: image(asset?.url),
+      start: color(m?.gradientStart),
+      end: color(m?.gradientEnd),
+      anim: anim ? { url: image(anim.url), frames: Number(anim.frameCount) || 0, fps: Number(anim.framesPerSecond) || 12 } : null,
+    };
     templates.set(id, { value, until: Date.now() + 24 * HOUR });
     return value;
   }
@@ -82,6 +89,7 @@ export function createProfileArt({ enabled = process.env.VRC_PROFILE_ART !== '0'
     const gradientBottom = d.backgroundType === 'gradient' ? color(d.backgroundGradientBottom) : undefined;
     const banner = d.bannerType === 'color' ? undefined : image(d.bannerCustomUrl) ?? image(d.bannerUrl);
     const art = { frame: frame.url, nameplate: plate.url, plateStart: plate.start, plateEnd: plate.end, effect: effect.url,
+      frameAnim: frame.anim, nameplateAnim: plate.anim, effectAnim: effect.anim,
       banner, bannerColor: d.bannerType === 'color' ? color(d.bannerColor) : undefined, texture, gradientTop, gradientBottom };
     return Object.values(art).some(Boolean) ? art : null;
   }
