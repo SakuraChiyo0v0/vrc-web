@@ -96,12 +96,19 @@ function LocCard({ f, showWorld, showDur, openFriend }) {
           </div>
         </div>
         {showWorld && f.online ? (
-          <div className="loc-world">
-            {f.region ? <span className="loc-code">{String(f.region).toUpperCase()}</span> : null}
-            <span className="truncate">{world}{f.access_label ? ` · ${f.access_label}` : ''}</span>
-          </div>
+          f.world_id ? (
+            <div className="loc-world">
+              {f.region ? <span className="loc-code">{String(f.region).toUpperCase()}</span> : null}
+              <span className="truncate">{world}{f.access_label ? ` · ${f.access_label}` : ''}</span>
+            </div>
+          ) : (
+            /* 原版：私人房间的朋友第二行固定写「位于私人房间」，不铺状态文字 */
+            <div className="loc-world">位于私人房间</div>
+          )
         ) : null}
-        <div className="loc-status" title={status}>{status || (f.online ? '…' : '')}</div>
+        {showWorld && f.online && !f.world_id ? null : (
+          <div className="loc-status" title={status}>{status || (f.online ? '…' : '')}</div>
+        )}
       </div>
     </div>
   );
