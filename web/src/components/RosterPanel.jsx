@@ -4,6 +4,7 @@ import { api, imgUrl } from '../api.js';
 import { useDrawer } from '../components/drawers.jsx';
 import UserHoverCard from '../components/UserHoverCard.jsx';
 import { matchText } from '../lib/pinyin.js';
+import { NameplateArt, profileDecorations } from './ProfileDecorations.jsx';
 
 // 187 尺寸全部来自真机量测 docs/ref/vrcx0-spec.json → chrome.rail（scripts/measure_ref_rail.py）：
 // 栏宽 353 / resizer 10 / 自身账号卡 59 / 头像 57 / 筛选框 30 / 右侧图标竖条 36 / 行距 60 / 分组标题 21
@@ -45,7 +46,9 @@ function Row({ f }) {
     ? `${f.region ? `${String(f.region).toUpperCase()} ` : ''}${f.world_name ?? '未知世界'}·${f.access_label ?? '公开'}`
     : '离线';
   return (
-    <div className="roster-row" onClick={() => openFriend(f.user_id)} title={where}>
+    <div className="roster-row" data-nameplate={profileDecorations(f)?.nameplate ? true : undefined}
+      onClick={() => openFriend(f.user_id)} title={where}>
+      <NameplateArt art={profileDecorations(f)} />
       <UserHoverCard id={f.user_id}>
         <span className="avatar">
           {f.icon_url ? (
