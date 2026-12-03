@@ -1694,3 +1694,26 @@ html[data-phone='1'] #root {
   html[data-kb='1'] .worlds-page .mb-3 > :not(input) { display: none; }
   html[data-kb='1'] .world-head { display: none; }
 }
+
+/* 好友位置：按 VRCX-0 原版单列卡片（566px 截图量得：行高 78、间距 12、头像 52、圆角 12） */
+.loc-grid { display: flex !important; flex-direction: column !important; gap: 12px; }
+.loc-card {
+  position: relative; isolation: isolate; min-height: 78px; height: 78px;
+  padding: 12px 14px; border-radius: 12px; box-shadow: none !important;
+  background: var(--surface-raised);
+}
+.loc-card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background-image: var(--row-art); background-size: cover; background-position: center;
+  filter: blur(6px) saturate(1.1); opacity: .55;
+}
+.loc-card::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: color-mix(in oklch, var(--surface-panel) 55%, transparent);
+}
+.loc-card .avatar { width: 52px !important; height: 52px !important; }
+.loc-card .loc-top { height: 52px; gap: 12px; }
+.loc-dur { display: none !important; }
+.loc-name { font-size: 16px; line-height: 1.25; }
+.loc-world, .loc-status { font-size: 13px; }
+@media (max-width: 767px) { .loc-card { height: 78px; min-height: 78px; } .loc-card .avatar { width: 48px !important; height: 48px !important; } }

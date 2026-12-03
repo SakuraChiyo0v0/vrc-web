@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { api } from '../api.js';
+import { api, imgUrl } from '../api.js';
 import { DecorationImage, NameplateArt, profileAvatarUrl, profileDecorations } from '../components/ProfileDecorations.jsx';
 import { useDrawer } from '../components/drawers.jsx';
 import UserHoverCard from '../components/UserHoverCard.jsx';
@@ -74,6 +74,7 @@ function LocCard({ f, showWorld, showDur, openFriend }) {
       data-user={f.user_id}
       data-online={f.online ? '1' : '0'}
       data-nameplate={profileDecorations(f)?.nameplate ? true : undefined}
+      style={f.world_thumb ? { '--row-art': `url(${imgUrl(f.world_thumb)})` } : undefined}
       onClick={() => openFriend(f.user_id)}
     >
       <NameplateArt art={profileDecorations(f)} />

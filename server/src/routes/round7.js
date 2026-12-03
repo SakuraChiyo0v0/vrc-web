@@ -75,7 +75,8 @@ export function registerRound7Routes(app, { db, T, iso, profileArt }) {
     const rows = await db.query(
       `select f.user_id, f.display_name, f.status, f.status_description, f.location,
               f.world_id, coalesce(w.name, f.world_name) as world_name,
-              f.platform, f.icon_url, f.is_favorite, f.updated_at
+              f.platform, f.icon_url, f.is_favorite, f.updated_at,
+              w.thumbnail as world_thumb
          from ${T('friend')} f left join ${T('world')} w on w.id = f.world_id
         order by f.display_name`,
     );
@@ -114,6 +115,7 @@ export function registerRound7Routes(app, { db, T, iso, profileArt }) {
         location: r.location ?? null,
         world_id: r.world_id ?? loc.world_id ?? null,
         world_name: r.world_name ?? null,
+        world_thumb: r.world_thumb ?? null,
         region: loc.region,
         access: loc.access,
         access_label: ACCESS_LABEL[loc.access],
