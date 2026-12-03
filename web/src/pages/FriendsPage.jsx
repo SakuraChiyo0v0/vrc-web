@@ -73,8 +73,10 @@ function LocCard({ f, showWorld, showDur, openFriend }) {
       className="friend-row loc-card"
       data-user={f.user_id}
       data-online={f.online ? '1' : '0'}
+      data-nameplate={profileDecorations(f)?.nameplate ? true : undefined}
       onClick={() => openFriend(f.user_id)}
     >
+      <NameplateArt art={profileDecorations(f)} />
       <div className="loc-body">
         {/* 真机布局（docs/ref/vrcx0-locations.png 283,320 起像素图）：头像行右侧只放名字+时长，
             世界行与状态行从卡片左内边距起跨整卡宽，排在头像下方。 */}
