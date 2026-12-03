@@ -442,9 +442,9 @@ async function seedFriends() {
     }
   }));
   await db.query(
-    `insert into ${T('account')} (vrchat_user_id, display_name, last_ok_at) values (?,?,?)
-     on conflict (vrchat_user_id) do update set display_name = excluded.display_name, last_ok_at = excluded.last_ok_at`,
-    [me.id, me.displayName, new Date()],
+    `insert into ${T('account')} (vrchat_user_id, display_name, icon_url, last_ok_at) values (?,?,?,?)
+     on conflict (vrchat_user_id) do update set display_name = excluded.display_name, icon_url = coalesce(excluded.icon_url, ${T('account')}.icon_url), last_ok_at = excluded.last_ok_at`,
+    [me.id, me.displayName, me.currentAvatarThumbnailImageUrl ?? me.userIcon ?? me.profilePicOverride ?? null, new Date()],
   );
   console.log(`[seed] ${done}/${ids.length} friends, me=${me.displayName}`);
   return me;

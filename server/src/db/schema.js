@@ -149,13 +149,17 @@ export const PG = [
   `alter table vrc.world add column if not exists visits_total bigint`,
   `alter table vrc.world add column if not exists favorites int`,
   `alter table vrc.world add column if not exists popularity int`,
+  // 自己账号的头像：顶部账号卡用它渲染，之前只有 id/名字，头像永远是空圈
+  `alter table vrc.account add column if not exists icon_url text`,
 ];
 
 export const SQLITE = [
+  `alter table account add column icon_url text`,
   `create table if not exists account (
      id integer primary key autoincrement,
      vrchat_user_id text unique not null,
      display_name text,
+     icon_url text,
      last_ok_at text,
      created_at text not null default (datetime('now'))
    )`,

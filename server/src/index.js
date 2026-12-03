@@ -111,7 +111,7 @@ app.get('/api/health', async () => {
 
 app.get('/api/status', async () => {
   const [s] = await db.query(`select connected, last_msg_at, msg_count, last_error from ${T('collector_state')} where id = 1`);
-  const [acc] = await db.query(`select vrchat_user_id, display_name, last_ok_at from ${T('account')} order by id limit 1`);
+  const [acc] = await db.query(`select vrchat_user_id, display_name, icon_url, last_ok_at from ${T('account')} order by id limit 1`);
   const [cnt] = await db.query(
     `select count(*) as total,
             sum(case when location is not null and location not in ('offline','private','traveling') then 1 else 0 end) as online
