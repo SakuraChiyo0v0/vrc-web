@@ -53,8 +53,9 @@ export function SpriteArt({ anim, src, className, lazy = true }) {
     mq.addEventListener?.('change', on);
     return () => mq.removeEventListener?.('change', on);
   }, []);
-  const frames = anim?.frames || 0;
-  const url = anim?.url ? imgUrl(anim.url) : null;
+  // 只有确认是多帧精灵图（服务端标 sheet）才走画布动画；否则用静态图，避免切错格子露出底图
+  const frames = anim?.sheet ? (anim.frames || 0) : 0;
+  const url = anim?.sheet && anim?.url ? imgUrl(anim.url) : null;
 
   useEffect(() => {
     if (!url || frames < 2) return undefined;
@@ -71,14 +72,15 @@ export function SpriteArt({ anim, src, className, lazy = true }) {
     const draw = () => {
       if (dead) return;
       const cw = img.naturalWidth / cols, ch = img.naturalHeight / rows;
+      // 帧不是正方形时，按短边居中缩放绘制到方画布，避免被 CSS 拉伸成矩形
+      const side = Math.max(Math.round(cw), Math.round(ch));
       const ctx = canvas.getContext('2d');
-      if (canvas.width !== Math.round(cw) || canvas.height !== Math.round(ch)) {
-        canvas.width = Math.round(cw);
-        canvas.height = Math.round(ch);
-      }
+      if (canvas.width !== side || canvas.height !== side) { canvas.width = side; canvas.height = side; }
       const i = Math.min(frames - 1, Math.floor(((performance.now() - start) / 1000) * fps) % frames);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch, 0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, side, side);
+      const scale = Math.min(side / cw, side / ch);
+      const dw = cw * scale, dh = ch * scale;
+      ctx.drawImage(img, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch, (side - dw) / 2, (side - dh) / 2, dw, dh);
       raf = requestAnimationFrame(draw);
     };
     const kick = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(draw); };

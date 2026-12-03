@@ -72,7 +72,9 @@ export function createProfileArt({ enabled = process.env.VRC_PROFILE_ART !== '0'
       url: image(asset?.url),
       start: color(m?.gradientStart),
       end: color(m?.gradientEnd),
-      anim: anim ? { url: image(anim.url), frames: Number(anim.frameCount) || 0, fps: Number(anim.framesPerSecond) || 12 } : null,
+      // VRChat 的 mainAnimation 目前给的是单帧大图（512px），不是按块切好的精灵图；
+      // 直接按 12 列切会切出碎片，所以标 sheet=false，前端只用它做静态回退。
+      anim: anim ? { url: image(anim.url), frames: Number(anim.frameCount) || 0, fps: Number(anim.framesPerSecond) || 12, sheet: false } : null,
     };
     templates.set(id, { value, until: Date.now() + 24 * HOUR });
     return value;
