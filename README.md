@@ -1,7 +1,11 @@
 # vrcx0-web —— 用 VRCX-0 原版前端 + 我们自己的后端
 
-目标：**界面 100% 用原版 VRCX-0（React + shadcn），后台换成我们自己的实现**。老的 `apps/vrc-web`
-保留作历史展示，不再往里加功能。
+目标：**界面 100% 用原版 VRCX-0（React + shadcn），后台换成我们自己的实现**。
+旧的自研前端（`apps/vrc-web`）已于 2026-12-09 下线，本仓库取代它成为 VRChat 面板的唯一实现。
+
+- 线上：http://192.168.31.254:8730/vrcx/ （局域网）
+- 部署：`scripts/deploy-container.sh`，镜像 `vrcx-web:<tag>`，容器 `vrcx-web`（内网 8792）
+- 自动化：提交后 cron 每 10 分钟比对 HEAD 与运行镜像自动部署
 
 ## 结构
 
