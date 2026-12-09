@@ -1,0 +1,1 @@
+var e=`saved-group-favorites-changed`;export{e as t};

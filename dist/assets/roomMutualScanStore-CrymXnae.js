@@ -1,0 +1,1 @@
+import{n as e}from"./dialogStore-DopuFqgf.js";var t=e(e=>({running:!1,setRunning(t){e({running:t})}}));export{t};

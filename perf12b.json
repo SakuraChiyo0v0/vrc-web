@@ -1,0 +1,159 @@
+{
+  "base": "http://127.0.0.1:19450/vrcx",
+  "targets": {
+    "friends": 1100,
+    "sessions": 260,
+    "history": 1200
+  },
+  "pages": {
+    "#/friends": {
+      "cold": {
+        "longTasks": 3,
+        "blockingMs": 138
+      },
+      "idle": {
+        "thread": "295775:295775",
+        "events": 3911,
+        "busyMs": 317,
+        "worstTaskMs": 12,
+        "longTasks": 0,
+        "budgetPerFrameMs": 2.1,
+        "bucketsMs": {
+          "js": 35,
+          "style": 27,
+          "layout": 18,
+          "paint": 34,
+          "event": 15,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 8691,
+        "rows": 58,
+        "frames": 148,
+        "landed": 5920
+      },
+      "trace": {
+        "thread": "295775:295775",
+        "events": 14497,
+        "busyMs": 1419,
+        "worstTaskMs": 43,
+        "longTasks": 0,
+        "budgetPerFrameMs": 9.5,
+        "bucketsMs": {
+          "js": 447,
+          "style": 164,
+          "layout": 101,
+          "paint": 130,
+          "event": 46,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 1102,
+      "verdict": "PASS"
+    },
+    "#/game-log": {
+      "cold": {
+        "longTasks": 0,
+        "blockingMs": 0
+      },
+      "idle": {
+        "thread": "295775:295775",
+        "events": 5326,
+        "busyMs": 519,
+        "worstTaskMs": 41,
+        "longTasks": 0,
+        "budgetPerFrameMs": 3.5,
+        "bucketsMs": {
+          "js": 18,
+          "style": 23,
+          "layout": 17,
+          "paint": 32,
+          "event": 16,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 25684,
+        "rows": 30,
+        "frames": 146,
+        "landed": 5840
+      },
+      "trace": {
+        "thread": "295775:295775",
+        "events": 15379,
+        "busyMs": 2238,
+        "worstTaskMs": 31,
+        "longTasks": 0,
+        "budgetPerFrameMs": 14.9,
+        "bucketsMs": {
+          "js": 299,
+          "style": 60,
+          "layout": 42,
+          "paint": 113,
+          "event": 30,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 1719,
+      "verdict": "PASS"
+    },
+    "#/instance-history": {
+      "cold": {
+        "longTasks": 1,
+        "blockingMs": 349
+      },
+      "idle": {
+        "thread": "295775:295775",
+        "events": 77,
+        "busyMs": 2,
+        "worstTaskMs": 1,
+        "longTasks": 0,
+        "budgetPerFrameMs": 0,
+        "bucketsMs": {
+          "js": 0,
+          "style": 0,
+          "layout": 0,
+          "paint": 0,
+          "event": 0,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 43136,
+        "rows": 30,
+        "frames": 151,
+        "landed": 6040
+      },
+      "trace": {
+        "thread": "295775:295775",
+        "events": 10792,
+        "busyMs": 1561,
+        "worstTaskMs": 29,
+        "longTasks": 0,
+        "budgetPerFrameMs": 10.4,
+        "bucketsMs": {
+          "js": 720,
+          "style": 153,
+          "layout": 46,
+          "paint": 67,
+          "event": 33,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 1559,
+      "verdict": "PASS"
+    }
+  },
+  "inflate": {
+    "friends": 928,
+    "sessions": 260,
+    "history": 1200
+  }
+}

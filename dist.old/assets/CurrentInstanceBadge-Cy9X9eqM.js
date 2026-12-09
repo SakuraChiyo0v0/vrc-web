@@ -1,0 +1,1 @@
+import{Bx as e,TC as t,af as n,iS as r}from"./App-BgGTMhA2.js";var i=e();function a({className:e}){let{t:a}=r();return(0,i.jsx)(n,{variant:`outline`,className:t(`border-border/70 bg-muted/70 text-muted-foreground h-4 rounded px-1 py-0 text-[10px] leading-none font-semibold`,e),children:a(`side_panel.you_are_here`)})}export{a as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./dialogStore-Bfys7vI3.js";var t=0;function n(){return t+=1,t}var r=e((e,t)=>({activeToken:null,claim(t){e({activeToken:t})},release(n){t().activeToken===n&&e({activeToken:null})}}));export{r as n,n as t};

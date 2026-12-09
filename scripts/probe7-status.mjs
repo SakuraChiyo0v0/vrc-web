@@ -1,0 +1,22 @@
+
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const pw = (() => { try { return require('playwright'); } catch { return createRequire('/opt/data/cache/hermes-daily-template/package.json')('playwright'); } })();
+const base = 'http://192.168.31.254:8793/vrcx';
+const CHROME = '/opt/data/cache/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser = await pw.chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const page = await (await browser.newContext({ viewport: { width: 1400, height: 950 } })).newPage();
+await page.goto(`${base}/#/feed`, { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(9000);
+await page.locator('button[aria-label*="SakuraChiyoQAQ"]').first().click({ force: true });
+await page.waitForTimeout(2000);
+await page.locator('button[aria-label="编辑个人资料"]').first().click();
+await page.waitForTimeout(3500);
+await page.locator('button[aria-label="编辑社交状态"]').first().click();
+await page.waitForTimeout(2000);
+const dlgs = await page.locator('[role="dialog"]').evaluateAll((ds) => ds.map((d) => d.innerText.slice(0, 500)));
+console.log('DIALOGS', JSON.stringify(dlgs));
+const info = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"] input,[role="dialog"] button,[role="dialog"] [role="radio"]')].map((e) => ({ tag: e.tagName, id: e.id, t: (e.innerText || '').trim().slice(0, 40), a: e.getAttribute('aria-label') || '', v: e.getAttribute('value') || '' })).filter((e) => e.t || e.a));
+console.log(JSON.stringify(info).slice(0, 3000));
+await page.screenshot({ path: '/opt/data/cache/scratch/p7-status.png' });
+await browser.close();

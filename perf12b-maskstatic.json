@@ -1,0 +1,111 @@
+{
+  "base": "http://127.0.0.1:19450/vrcx",
+  "targets": {
+    "friends": 1100,
+    "sessions": 260,
+    "history": 1200
+  },
+  "pages": {
+    "#/friends": {
+      "cold": {
+        "longTasks": 15,
+        "blockingMs": 12137
+      },
+      "idle": {
+        "thread": "167667:167667",
+        "events": 1963,
+        "busyMs": 363,
+        "worstTaskMs": 119,
+        "longTasks": 1,
+        "budgetPerFrameMs": 2.4,
+        "bucketsMs": {
+          "js": 191,
+          "style": 100,
+          "layout": 10,
+          "paint": 16,
+          "event": 3,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 58153,
+        "rows": 50,
+        "frames": 73,
+        "landed": 2920
+      },
+      "trace": {
+        "thread": "167667:167667",
+        "events": 14453,
+        "busyMs": 2481,
+        "worstTaskMs": 224,
+        "longTasks": 16,
+        "budgetPerFrameMs": 16.5,
+        "bucketsMs": {
+          "js": 1170,
+          "style": 856,
+          "layout": 43,
+          "paint": 134,
+          "event": 48,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 2118,
+      "verdict": "FAIL"
+    },
+    "#/instance-history": {
+      "cold": {
+        "longTasks": 39,
+        "blockingMs": 16899
+      },
+      "idle": {
+        "thread": "167667:167667",
+        "events": 445,
+        "busyMs": 24,
+        "worstTaskMs": 6,
+        "longTasks": 0,
+        "budgetPerFrameMs": 0.2,
+        "bucketsMs": {
+          "js": 1,
+          "style": 0,
+          "layout": 0,
+          "paint": 0,
+          "event": 0,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 58187,
+        "rows": 31,
+        "frames": 125,
+        "landed": 5000
+      },
+      "trace": {
+        "thread": "167667:167667",
+        "events": 14972,
+        "busyMs": 1754,
+        "worstTaskMs": 59,
+        "longTasks": 11,
+        "budgetPerFrameMs": 11.7,
+        "bucketsMs": {
+          "js": 1107,
+          "style": 590,
+          "layout": 31,
+          "paint": 85,
+          "event": 43,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 1730,
+      "verdict": "FAIL"
+    }
+  },
+  "inflate": {
+    "friends": 930,
+    "sessions": 0,
+    "history": 1200
+  }
+}

@@ -1,0 +1,1 @@
+import{Av as e,Dv as t}from"./App-BgGTMhA2.js";function n(n,{hideNonFriend:r=!0}={}){return!n||r&&n.isFriend===!1?``:t(e(n),n.status)}export{n as t};

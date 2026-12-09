@@ -1,0 +1,75 @@
+{
+  "base": "http://127.0.0.1:19450/vrcx",
+  "targets": {
+    "friends": 1100,
+    "sessions": 260,
+    "history": 1200
+  },
+  "pages": {
+    "#/feed": {
+      "cold": {
+        "longTasks": 13,
+        "blockingMs": 813
+      },
+      "scroll": {
+        "scroller": true,
+        "room": 8546,
+        "rows": 30,
+        "frames": 43,
+        "landed": 1720
+      },
+      "trace": {
+        "thread": "120490:120490",
+        "events": 7018,
+        "busyMs": 2556,
+        "worstTaskMs": 107,
+        "longTasks": 18,
+        "budgetPerFrameMs": 17,
+        "bucketsMs": {
+          "js": 1808,
+          "style": 1670,
+          "layout": 153,
+          "paint": 171,
+          "event": 21,
+          "other": 0
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "#/game-log": {
+      "cold": {
+        "longTasks": 45,
+        "blockingMs": 2156
+      },
+      "scroll": {
+        "scroller": true,
+        "room": 25098,
+        "rows": 0,
+        "frames": 63,
+        "landed": 2520
+      },
+      "trace": {
+        "thread": "120490:120490",
+        "events": 7493,
+        "busyMs": 2656,
+        "worstTaskMs": 87,
+        "longTasks": 20,
+        "budgetPerFrameMs": 17.7,
+        "bucketsMs": {
+          "js": 216,
+          "style": 970,
+          "layout": 45,
+          "paint": 134,
+          "event": 11,
+          "other": 0
+        }
+      },
+      "verdict": "FAIL"
+    }
+  },
+  "inflate": {
+    "friends": 930,
+    "sessions": 260,
+    "history": 0
+  }
+}

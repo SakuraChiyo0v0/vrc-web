@@ -1,0 +1,92 @@
+{
+  "#/game-log": {
+    "inv": {
+      "total": 5588,
+      "blur": 1,
+      "mask": 10,
+      "shadow": 12
+    },
+    "res": {
+      "base": {
+        "fps": 17,
+        "p95": 117,
+        "max": 117
+      },
+      "noBlur": {
+        "fps": 23,
+        "p95": 117,
+        "max": 200
+      },
+      "noMask": {
+        "fps": 33,
+        "p95": 83,
+        "max": 100
+      },
+      "noShadow": {
+        "fps": 34,
+        "p95": 50,
+        "max": 150
+      },
+      "noBlurMaskShadow": {
+        "fps": 38,
+        "p95": 33,
+        "max": 100
+      },
+      "composited": {
+        "fps": 36,
+        "p95": 33,
+        "max": 350
+      },
+      "noBlurMaskShadowComposited": {
+        "fps": 41,
+        "p95": 33,
+        "max": 150
+      }
+    }
+  },
+  "#/instance-history": {
+    "inv": {
+      "total": 1476,
+      "blur": 0,
+      "mask": 0,
+      "shadow": 0
+    },
+    "res": {
+      "base": {
+        "fps": 14,
+        "p95": 100,
+        "max": 100
+      },
+      "noBlur": {
+        "fps": 18,
+        "p95": 83,
+        "max": 100
+      },
+      "noMask": {
+        "fps": 18,
+        "p95": 83,
+        "max": 83
+      },
+      "noShadow": {
+        "fps": 19,
+        "p95": 67,
+        "max": 67
+      },
+      "noBlurMaskShadow": {
+        "fps": 20,
+        "p95": 67,
+        "max": 100
+      },
+      "composited": {
+        "fps": 21,
+        "p95": 67,
+        "max": 83
+      },
+      "noBlurMaskShadowComposited": {
+        "fps": 21,
+        "p95": 67,
+        "max": 83
+      }
+    }
+  }
+}

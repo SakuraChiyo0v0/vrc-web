@@ -1,0 +1,123 @@
+{
+ "#/friends": {
+  "scrollInfo": {
+   "kind": "inner",
+   "room": 8533,
+   "rows": 50
+  },
+  "r": {
+   "frames": 44,
+   "ms": 2526,
+   "landed": 1760
+  },
+  "total": 2887,
+  "byUrl": [
+   [
+    "(native)",
+    2566
+   ],
+   [
+    "App-D7OW_8gj.js",
+    135
+   ],
+   [
+    "index-DBQbNnbt.js",
+    116
+   ],
+   [
+    "useVirtualSidebarRows-DeuUWR0O.js",
+    29
+   ],
+   [
+    "AppShellLayout-BTkMaMBr.js",
+    17
+   ],
+   [
+    "i18nService-B4Sh4IFO.js",
+    16
+   ],
+   [
+    "useCurrentUserSocialStatusDialog-BwbdBtTR.js",
+    2
+   ],
+   [
+    "shim.js",
+    2
+   ]
+  ],
+  "top": [
+   [
+    "(native) :: get offsetHeight @-1",
+    1429
+   ],
+   [
+    "(native) :: (program) @-1",
+    1054
+   ],
+   [
+    "(native) :: (garbage collector) @-1",
+    34
+   ],
+   [
+    "App-D7OW_8gj.js :: (anon) @123",
+    23
+   ],
+   [
+    "useVirtualSidebarRows-DeuUWR0O.js :: (anon) @0",
+    22
+   ],
+   [
+    "App-D7OW_8gj.js :: entries @123",
+    17
+   ],
+   [
+    "(native) :: (idle) @-1",
+    14
+   ],
+   [
+    "App-D7OW_8gj.js :: fL @123",
+    8
+   ],
+   [
+    "index-DBQbNnbt.js :: os @8",
+    8
+   ],
+   [
+    "(native) :: step @6",
+    7
+   ],
+   [
+    "(native) :: setAttribute @-1",
+    6
+   ],
+   [
+    "App-D7OW_8gj.js :: (anon) @103",
+    6
+   ],
+   [
+    "App-D7OW_8gj.js :: Sl @16",
+    6
+   ],
+   [
+    "useVirtualSidebarRows-DeuUWR0O.js :: r @0",
+    5
+   ],
+   [
+    "AppShellLayout-BTkMaMBr.js :: fs @0",
+    5
+   ],
+   [
+    "index-DBQbNnbt.js :: _ @8",
+    5
+   ],
+   [
+    "index-DBQbNnbt.js :: $ @9",
+    5
+   ],
+   [
+    "(native) :: removeChild @-1",
+    5
+   ]
+  ]
+ }
+}

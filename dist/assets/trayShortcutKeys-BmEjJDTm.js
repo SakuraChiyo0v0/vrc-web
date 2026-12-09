@@ -1,0 +1,1 @@
+function e(e){let t=[];return e.control&&t.push(`Ctrl`),e.alt&&t.push(`Alt`),e.shift&&t.push(`Shift`),t.push(e.key.replace(/^(Key|Digit)/,``)),t}export{e as t};

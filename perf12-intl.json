@@ -1,0 +1,87 @@
+{
+  "base": "http://127.0.0.1:19420/vrcx",
+  "targets": {
+    "friends": 1100,
+    "sessions": 260,
+    "history": 1200
+  },
+  "pages": {
+    "#/social/friend-list": {
+      "route": "#/social/friend-list",
+      "els": 1542,
+      "rowsInDom": 20,
+      "tableRows": 20,
+      "scrollHeight": 0,
+      "clientHeight": 0,
+      "virtHeight": null,
+      "spacerKids": 0,
+      "longTasks": 17,
+      "blockingMs": 726,
+      "worst": 171,
+      "scroll": {
+        "frames": 182,
+        "fps": 61,
+        "p50": 17,
+        "p95": 17,
+        "max": 17,
+        "over33": 0,
+        "longTasks": 0,
+        "rowsAfter": 20,
+        "landedTop": 0
+      }
+    },
+    "#/game-log": {
+      "route": "#/game-log",
+      "els": 5621,
+      "rowsInDom": 0,
+      "tableRows": 0,
+      "scrollHeight": 26403,
+      "clientHeight": 754,
+      "virtHeight": null,
+      "spacerKids": 0,
+      "longTasks": 22,
+      "blockingMs": 1667,
+      "worst": 658,
+      "scroll": {
+        "frames": 66,
+        "fps": 21,
+        "p50": 33,
+        "p95": 83,
+        "max": 117,
+        "over33": 44,
+        "longTasks": 29,
+        "rowsAfter": 0,
+        "landedTop": 2640
+      }
+    },
+    "#/instance-history": {
+      "route": "#/instance-history",
+      "els": 1523,
+      "rowsInDom": 0,
+      "tableRows": 0,
+      "scrollHeight": 43865,
+      "clientHeight": 730,
+      "virtHeight": "43865px",
+      "spacerKids": 29,
+      "longTasks": 55,
+      "blockingMs": 2599,
+      "worst": 658,
+      "scroll": {
+        "frames": 39,
+        "fps": 12,
+        "p50": 83,
+        "p95": 100,
+        "max": 167,
+        "over33": 36,
+        "longTasks": 36,
+        "rowsAfter": 0,
+        "landedTop": 1560
+      }
+    }
+  },
+  "inflate": {
+    "friends": 930,
+    "sessions": 240,
+    "history": 1171
+  }
+}

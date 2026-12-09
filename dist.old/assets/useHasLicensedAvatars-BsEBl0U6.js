@@ -1,0 +1,1 @@
+import{d as e,m as t}from"./index-Sqx6_euZ.js";import{Dy as n,ly as r}from"./App-BgGTMhA2.js";var i=t(e(),1);function a(e){let t=n(e=>e.auth.currentUserId),[a,o]=(0,i.useState)(!1);return(0,i.useEffect)(()=>{if(!e||!t){o(!1);return}let n=!0;return r.getLicensedAvatars({userId:t}).then(e=>{n&&o(e.length>0)}).catch(()=>{n&&o(!1)}),()=>{n=!1}},[t,e]),a}export{a as t};

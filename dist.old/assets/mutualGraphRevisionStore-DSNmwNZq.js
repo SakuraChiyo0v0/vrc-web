@@ -1,0 +1,1 @@
+import{n as e}from"./dialogStore-Bfys7vI3.js";var t={revision:0,ownerUserId:``},n=e(e=>({...t,bumpRevision(t){let n=t.trim();n&&e(e=>({revision:e.ownerUserId===n?e.revision+1:1,ownerUserId:n}))},reset(){e({...t})}}));export{n as t};

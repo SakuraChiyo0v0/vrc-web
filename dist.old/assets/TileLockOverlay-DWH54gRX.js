@@ -1,0 +1,1 @@
+import{Aw as e,Bx as t,bu as n,xu as r}from"./App-BgGTMhA2.js";var i=t();function a(){return(0,i.jsx)(`span`,{className:r,children:(0,i.jsx)(`span`,{className:n,children:(0,i.jsx)(e,{className:`size-4`})})})}export{a as t};

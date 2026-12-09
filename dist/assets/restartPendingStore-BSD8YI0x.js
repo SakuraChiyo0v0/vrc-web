@@ -1,0 +1,1 @@
+import{n as e}from"./dialogStore-DopuFqgf.js";var t=e(()=>({pending:!1}));function n(){t.setState({pending:!0})}export{t as n,n as t};

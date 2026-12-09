@@ -1,0 +1,1 @@
+function e(e){return(e??``).trim()}function t({favoriteFriendGroups:t,localFriendFavoriteGroups:n}){let r=new Map;for(let n of t){let t=e(n.key||n.name);t&&r.set(t,{key:t,label:e(n?.displayName||n?.name||t)||t})}for(let e of n){let t=`local:${e.id}`;r.set(t,{key:t,label:e.name})}return[...r.values()].sort((e,t)=>e.label.localeCompare(t.label))}export{t};

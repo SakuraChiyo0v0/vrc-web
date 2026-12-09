@@ -1,0 +1,83 @@
+{
+ "base": "http://192.168.31.254:8793/vrcx",
+ "at": "2026-12-08T16:41:21.273Z",
+ "cases": [
+  {
+   "name": "friend",
+   "q": "铭min",
+   "paintMs": 410,
+   "invokeRttMs": 3,
+   "heads": [
+    "好友"
+   ],
+   "firstItems": [
+    "好友｜铭ming"
+   ],
+   "realCount": 1
+  },
+  {
+   "name": "world",
+   "q": "VRChat",
+   "paintMs": 300,
+   "invokeRttMs": 3,
+   "heads": [
+    "页面和工具",
+    "我收藏的世界",
+    "设置"
+   ],
+   "firstItems": [
+    "我收藏的世界｜VRChat Home",
+    "我收藏的世界｜Bed Wars VRChat Edition v1․0․8",
+    "我收藏的世界｜MapleStory in VRChat-Cross Party",
+    "我收藏的世界｜Vrchat Football",
+    "我收藏的世界｜Hello VRChatǃ with Sanrio characters【VirtualSanrioPuroland】",
+    "我收藏的世界｜VRChat党建办公室Office of the Communist Party of China"
+   ],
+   "realCount": 18
+  },
+  {
+   "name": "group",
+   "q": "a",
+   "paintMs": 318,
+   "invokeRttMs": 5,
+   "heads": [
+    "页面和工具",
+    "好友",
+    "我上传的世界",
+    "我收藏的世界",
+    "我创建的群组",
+    "我加入的群组"
+   ],
+   "firstItems": [
+    "好友｜上岸第一剑 632a",
+    "好友｜f8a0",
+    "好友｜pikaqi11",
+    "好友｜DEKWAN 847a",
+    "好友｜Angel of Hush剣士",
+    "好友｜Miel chaton"
+   ],
+   "realCount": 43
+  }
+ ],
+ "nav": {
+  "before": 0,
+  "after": 1,
+  "back": 0,
+  "ok": true
+ },
+ "enter": {
+  "firstText": "上岸第一剑 632a",
+  "dialogStillOpen": false,
+  "calls": [
+   "app__vrchat_media_inventory_template_get",
+   "app__vrchat_media_inventory_template_get",
+   "app__vrchat_media_inventory_template_get",
+   "app__vrchat_media_inventory_template_get",
+   "app__vrchat_media_inventory_template_get",
+   "plugin:fs|write_text_file",
+   "app__vrchat_group_get",
+   "app__vrchat_group_get"
+  ]
+ },
+ "pass": true
+}

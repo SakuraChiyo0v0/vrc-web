@@ -1,0 +1,244 @@
+{
+ "#/game-log": {
+  "scrollInfo": {
+   "kind": "inner",
+   "room": 25649,
+   "rows": 23
+  },
+  "r": {
+   "frames": 48,
+   "ms": 2526,
+   "landed": 1920
+  },
+  "total": 3489,
+  "byUrl": [
+   [
+    "(native)",
+    3229
+   ],
+   [
+    "App-D7OW_8gj.js",
+    114
+   ],
+   [
+    "index-DBQbNnbt.js",
+    102
+   ],
+   [
+    "GameLogPage-BaNRRlHd.js",
+    26
+   ],
+   [
+    "i18nService-B4Sh4IFO.js",
+    9
+   ],
+   [
+    "useThrottledValue-D-hYqSEw.js",
+    6
+   ],
+   [
+    "dialogStore-132BGouv.js",
+    3
+   ],
+   [
+    "shim.js",
+    1
+   ]
+  ],
+  "top": [
+   [
+    "(native) :: (program) @-1",
+    3189
+   ],
+   [
+    "App-D7OW_8gj.js :: G8e @122",
+    62
+   ],
+   [
+    "(native) :: querySelectorAll @-1",
+    17
+   ],
+   [
+    "App-D7OW_8gj.js :: z8e @122",
+    15
+   ],
+   [
+    "GameLogPage-BaNRRlHd.js :: (anon) @0",
+    10
+   ],
+   [
+    "index-DBQbNnbt.js :: _l @8",
+    9
+   ],
+   [
+    "GameLogPage-BaNRRlHd.js :: Un @0",
+    8
+   ],
+   [
+    "index-DBQbNnbt.js :: Ma @8",
+    8
+   ],
+   [
+    "index-DBQbNnbt.js :: ip @9",
+    7
+   ],
+   [
+    "(native) :: (anon) @0",
+    5
+   ],
+   [
+    "index-DBQbNnbt.js :: Cl @8",
+    5
+   ],
+   [
+    "index-DBQbNnbt.js :: wn @8",
+    5
+   ],
+   [
+    "useThrottledValue-D-hYqSEw.js :: w @0",
+    4
+   ],
+   [
+    "index-DBQbNnbt.js :: os @8",
+    4
+   ],
+   [
+    "GameLogPage-BaNRRlHd.js :: er @0",
+    4
+   ],
+   [
+    "(native) :: getBoundingClientRect @-1",
+    4
+   ],
+   [
+    "App-D7OW_8gj.js :: (anon) @16",
+    4
+   ],
+   [
+    "(native) :: step @6",
+    3
+   ]
+  ]
+ },
+ "#/instance-history": {
+  "scrollInfo": {
+   "kind": "inner",
+   "room": 43135,
+   "rows": 23
+  },
+  "r": {
+   "frames": 34,
+   "ms": 2580,
+   "landed": 1360
+  },
+  "total": 2838,
+  "byUrl": [
+   [
+    "(native)",
+    1808
+   ],
+   [
+    "index-DBQbNnbt.js",
+    445
+   ],
+   [
+    "App-D7OW_8gj.js",
+    383
+   ],
+   [
+    "i18nService-B4Sh4IFO.js",
+    157
+   ],
+   [
+    "useVirtualSidebarRows-DeuUWR0O.js",
+    19
+   ],
+   [
+    "dialogStore-132BGouv.js",
+    15
+   ],
+   [
+    "InstanceHistoryPage-Cv4TV5ug.js",
+    9
+   ],
+   [
+    "telemetryLongFrames-6vX8BOyN.js",
+    2
+   ]
+  ],
+  "top": [
+   [
+    "(native) :: get offsetHeight @-1",
+    1369
+   ],
+   [
+    "(native) :: (program) @-1",
+    341
+   ],
+   [
+    "(native) :: (garbage collector) @-1",
+    77
+   ],
+   [
+    "App-D7OW_8gj.js :: (anon) @16",
+    39
+   ],
+   [
+    "App-D7OW_8gj.js :: G @16",
+    35
+   ],
+   [
+    "index-DBQbNnbt.js :: ip @9",
+    27
+   ],
+   [
+    "App-D7OW_8gj.js :: GF @122",
+    26
+   ],
+   [
+    "i18nService-B4Sh4IFO.js :: (anon) @0",
+    24
+   ],
+   [
+    "index-DBQbNnbt.js :: Rl @8",
+    23
+   ],
+   [
+    "index-DBQbNnbt.js :: I @8",
+    23
+   ],
+   [
+    "i18nService-B4Sh4IFO.js :: getResource @0",
+    22
+   ],
+   [
+    "App-D7OW_8gj.js :: (anon) @1",
+    22
+   ],
+   [
+    "i18nService-B4Sh4IFO.js :: translate @0",
+    22
+   ],
+   [
+    "index-DBQbNnbt.js :: Gs @8",
+    21
+   ],
+   [
+    "index-DBQbNnbt.js :: a.call.t.get @1",
+    21
+   ],
+   [
+    "index-DBQbNnbt.js :: Ss @8",
+    18
+   ],
+   [
+    "index-DBQbNnbt.js :: as @8",
+    17
+   ],
+   [
+    "index-DBQbNnbt.js :: tc @8",
+    16
+   ]
+  ]
+ }
+}

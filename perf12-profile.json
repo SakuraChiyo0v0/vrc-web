@@ -1,0 +1,116 @@
+{
+  "#/instance-history": {
+    "r": {
+      "fps": 15,
+      "p95": 83
+    },
+    "total": 3020,
+    "byUrl": [
+      [
+        "(native)",
+        1980
+      ],
+      [
+        "index-DBQbNnbt.js",
+        465
+      ],
+      [
+        "App-D7OW_8gj.js",
+        382
+      ],
+      [
+        "i18nService-B4Sh4IFO.js",
+        148
+      ],
+      [
+        "useVirtualSidebarRows-DeuUWR0O.js",
+        20
+      ],
+      [
+        "dialogStore-132BGouv.js",
+        13
+      ]
+    ],
+    "top": [
+      [
+        "InstanceHistoryPage-Cv4TV5ug.js :: gt @0",
+        6
+      ],
+      [
+        "InstanceHistoryPage-Cv4TV5ug.js :: _t @0",
+        2
+      ],
+      [
+        "InstanceHistoryPage-Cv4TV5ug.js :: (anon) @0",
+        1
+      ],
+      [
+        "InstanceHistoryPage-Cv4TV5ug.js :: Y @0",
+        0
+      ]
+    ]
+  },
+  "#/game-log": {
+    "r": {
+      "fps": 19,
+      "p95": 133
+    },
+    "total": 2973,
+    "byUrl": [
+      [
+        "(native)",
+        2726
+      ],
+      [
+        "App-D7OW_8gj.js",
+        118
+      ],
+      [
+        "index-DBQbNnbt.js",
+        86
+      ],
+      [
+        "GameLogPage-BaNRRlHd.js",
+        21
+      ],
+      [
+        "i18nService-B4Sh4IFO.js",
+        12
+      ],
+      [
+        "useThrottledValue-D-hYqSEw.js",
+        7
+      ]
+    ],
+    "top": [
+      [
+        "GameLogPage-BaNRRlHd.js :: (anon) @0",
+        12
+      ],
+      [
+        "GameLogPage-BaNRRlHd.js :: Un @0",
+        6
+      ],
+      [
+        "GameLogPage-BaNRRlHd.js :: mr @0",
+        1
+      ],
+      [
+        "GameLogPage-BaNRRlHd.js :: er @0",
+        1
+      ],
+      [
+        "GameLogPage-BaNRRlHd.js :: IntersectionObserver.root @0",
+        1
+      ],
+      [
+        "GameLogPage-BaNRRlHd.js :: wn @0",
+        0
+      ],
+      [
+        "GameLogPage-BaNRRlHd.js :: r @0",
+        0
+      ]
+    ]
+  }
+}

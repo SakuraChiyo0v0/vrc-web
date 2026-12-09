@@ -1,0 +1,795 @@
+diff --git a/src/components/sidebar/FriendsSidebar.tsx b/src/components/sidebar/FriendsSidebar.tsx
+index bc99bb2..28128ba 100644
+--- a/src/components/sidebar/FriendsSidebar.tsx
++++ b/src/components/sidebar/FriendsSidebar.tsx
+@@ -799,12 +799,18 @@ export function FriendsSidebar({
+         visibleLocationMetadataEntries,
+         { endpoint: currentEndpoint }
+     );
+-    const runtimeView = {
+-        currentUser,
+-        currentUserId,
+-        gameState,
+-        instanceActionGatesByUserId
+-    };
++    // 行级 memo 依赖：这两个视图对象必须引用稳定，否则每次窗口切换
++    // （scrollTop 量化步进 → setViewport）都会把全部可见行的 props 换成新对象，
++    // 内层 memo(FriendVirtualRow) 全部失效，整窗重渲染 → 50-80ms 长任务。
++    const runtimeView = useMemo(
++        () => ({
++            currentUser,
++            currentUserId,
++            gameState,
++            instanceActionGatesByUserId
++        }),
++        [currentUser, currentUserId, gameState, instanceActionGatesByUserId]
++    );
+     const appearanceView = useMemo(
+         () => ({
+             ageGatedInstancesVisible,
+@@ -831,10 +837,13 @@ export function FriendsSidebar({
+             trustColor
+         ]
+     );
+-    const locationView = {
+-        locationMetadataByKey,
+-        locationTimesByUserId
+-    };
++    const locationView = useMemo(
++        () => ({
++            locationMetadataByKey,
++            locationTimesByUserId
++        }),
++        [locationMetadataByKey, locationTimesByUserId]
++    );
+     const rowHandlers = {
+         applyCurrentUserStatusPreset,
+         changeCurrentUserStatus,
+diff --git a/src/components/sidebar/useVirtualSidebarRows.ts b/src/components/sidebar/useVirtualSidebarRows.ts
+index 5cd2cdc..c817078 100644
+--- a/src/components/sidebar/useVirtualSidebarRows.ts
++++ b/src/components/sidebar/useVirtualSidebarRows.ts
+@@ -9,6 +9,9 @@ import {
+ 
+ const DEFAULT_ROW_SIZE = 48;
+ const DEFAULT_OVERSCAN = 8;
++// 滚动位置量化：每跨过 SCROLL_QUANT_PX 才更新一次可见窗口，
++// 配合 overscan（8 行 × 48px = 384px）保证窗口跳动时不会露出空白。
++const SCROLL_QUANT_PX = 240;
+ 
+ type VirtualRowKey = string | number;
+ 
+@@ -195,6 +198,29 @@ export function useVirtualSidebarRows<T extends VirtualSidebarRow>(
+         }
+     }, [anchorThreshold, preserveScrollAnchor, resetKey, rowMetrics, rows]);
+ 
++    const pendingSizesRef = useRef(new Map<VirtualRowKey, number>());
++    const flushFrameRef = useRef(0);
++    const flushPendingSizes = useCallback(() => {
++        flushFrameRef.current = 0;
++        const pending = pendingSizesRef.current;
++        if (pending.size === 0) {
++            return;
++        }
++        const entries = Array.from(pending);
++        pending.clear();
++        setMeasuredSizes((current) => {
++            let changed = false;
++            const next = new Map(current);
++            for (const [key, size] of entries) {
++                if (next.get(key) !== size) {
++                    next.set(key, size);
++                    changed = true;
++                }
++            }
++            return changed ? next : current;
++        });
++    }, []);
++
+     const measureElement = useCallback(
+         (key: VirtualRowKey, element: HTMLElement | null) => {
+             const previousObserver = rowObserversRef.current.get(key);
+@@ -207,31 +233,39 @@ export function useVirtualSidebarRows<T extends VirtualSidebarRow>(
+                 return;
+             }
+ 
+-            const updateSize = () => {
+-                const nextSize = element.offsetHeight;
+-                if (!Number.isFinite(nextSize) || nextSize <= 0) {
+-                    return;
+-                }
++            if (typeof ResizeObserver === 'undefined') {
++                return;
++            }
+ 
+-                setMeasuredSizes((current) => {
+-                    if (current.get(key) === nextSize) {
+-                        return current;
++            // 行高实测走 ResizeObserver 的 borderBoxSize（回调发生在布局之后，
++            // 不触发同步重排），并把同一帧内的多次测量合并成一次 setState。
++            const observer = new ResizeObserver((entries) => {
++                let touched = false;
++                for (const entry of entries) {
++                    const box = entry.borderBoxSize as unknown;
++                    const first = Array.isArray(box)
++                        ? (box as ReadonlyArray<ResizeObserverSize>)[0]
++                        : (box as ResizeObserverSize | undefined);
++                    const measured = Number(first?.blockSize);
++                    const nextSize =
++                        Number.isFinite(measured) && measured > 0
++                            ? Math.round(measured)
++                            : Math.round((entry.target as HTMLElement).offsetHeight);
++                    if (!Number.isFinite(nextSize) || nextSize <= 0) {
++                        continue;
+                     }
+-                    const next = new Map(current);
+-                    next.set(key, nextSize);
+-                    return next;
+-                });
+-            };
+-
+-            updateSize();
+-
+-            if (typeof ResizeObserver !== 'undefined') {
+-                const observer = new ResizeObserver(updateSize);
+-                observer.observe(element);
+-                rowObserversRef.current.set(key, observer);
+-            }
++                    pendingSizesRef.current.set(key, nextSize);
++                    touched = true;
++                }
++                if (touched && flushFrameRef.current === 0) {
++                    flushFrameRef.current =
++                        requestAnimationFrame(flushPendingSizes);
++                }
++            });
++            observer.observe(element);
++            rowObserversRef.current.set(key, observer);
+         },
+-        []
++        [flushPendingSizes]
+     );
+ 
+     const getRowRef = useCallback(
+@@ -279,6 +313,11 @@ export function useVirtualSidebarRows<T extends VirtualSidebarRow>(
+                 observer.disconnect();
+             }
+             rowObservers.current.clear();
++            if (typeof cancelAnimationFrame === 'function') {
++                cancelAnimationFrame(flushFrameRef.current);
++            }
++            flushFrameRef.current = 0;
++            pendingSizesRef.current.clear();
+         };
+     }, []);
+ 
+@@ -295,7 +334,9 @@ export function useVirtualSidebarRows<T extends VirtualSidebarRow>(
+             }
+             frameId = requestAnimationFrame(() => {
+                 frameId = 0;
+-                const nextTop = element.scrollTop;
++                const nextTop =
++                    Math.round(element.scrollTop / SCROLL_QUANT_PX) *
++                    SCROLL_QUANT_PX;
+                 const nextHeight = element.clientHeight || 0;
+                 setViewport((prev) =>
+                     prev.scrollTop === nextTop && prev.height === nextHeight
+diff --git a/src/features/game-log/components/GameLogSessionsView.tsx b/src/features/game-log/components/GameLogSessionsView.tsx
+index 30430d1..13e3dc7 100644
+--- a/src/features/game-log/components/GameLogSessionsView.tsx
++++ b/src/features/game-log/components/GameLogSessionsView.tsx
+@@ -2,6 +2,7 @@ import { ArrowUpToLineIcon, ChevronRightIcon, UserIcon } from 'lucide-react';
+ import {
+     memo,
+     type RefObject,
++    useCallback,
+     useEffect,
+     useLayoutEffect,
+     useMemo,
+@@ -339,6 +340,27 @@ const SESSION_HEADER_ESTIMATE_PX = 37;
+ const SESSION_EVENT_ESTIMATE_PX = 32;
+ const SESSION_EVENT_ESTIMATE_LIMIT = 40;
+ const SESSION_BODY_PRELOAD_MARGIN = '100% 0px';
++const DAY_DIVIDER_ESTIMATE_PX = 28;
++const VIRTUAL_MIN_ROWS = 40;
++const VIRTUAL_OVERSCAN_PX = 800;
++const VIRTUAL_SCROLL_QUANT_PX = 240;
++
++type VirtualGameLogRow =
++    | {
++          kind: 'day';
++          key: string;
++          session: GameLogSession;
++          height: number;
++      }
++    | {
++          kind: 'session';
++          key: string;
++          index: number;
++          session: GameLogSession;
++          sessionKey: string;
++          isOpen: boolean;
++          height: number;
++      };
+ 
+ function estimateSessionBodyHeight(session: GameLogSession) {
+     return (
+@@ -814,6 +836,192 @@ export function GameLogSessionsView({
+         SESSION_HEADER_ESTIMATE_PX
+     );
+ 
++    // —— 长列表窗口化 ——
++    // 260+ 张会话卡全量渲染时，每帧滚动都要对整棵子树重解样式（invalidation 归因：
++    // DisplayLock/Added to layout 每帧 266 次 UpdateLayoutTree）。这里按估算/实测行高
++    // 只渲染可见窗口 ± overscan，行绝对定位，滚动不再触碰全量 DOM。
++    const virtualRows = useMemo(() => {
++        const rows: VirtualGameLogRow[] = [];
++        for (const group of dayGroups) {
++            if (group.dayKey) {
++                rows.push({
++                    kind: 'day',
++                    key: `day:${group.dayKey}`,
++                    session: group.entries[0].session,
++                    height: DAY_DIVIDER_ESTIMATE_PX
++                });
++            }
++            for (const { index, session } of group.entries) {
++                const sessionKey = getGameLogSessionKey(session);
++                const isOpen = sessionKey
++                    ? (sessionOpenOverrides.get(sessionKey) ?? defaultOpen)
++                    : defaultOpen;
++                rows.push({
++                    kind: 'session',
++                    key: sessionKey || `session:${index}`,
++                    index,
++                    session,
++                    sessionKey,
++                    isOpen,
++                    height:
++                        SESSION_HEADER_ESTIMATE_PX +
++                        (isOpen ? estimateSessionBodyHeight(session) : 0)
++                });
++            }
++        }
++        return rows;
++    }, [dayGroups, defaultOpen, sessionOpenOverrides]);
++
++    const virtualize = virtualRows.length > VIRTUAL_MIN_ROWS;
++    const [scrollTop, setScrollTop] = useState(0);
++    const [viewportHeight, setViewportHeight] = useState(0);
++    const measuredHeights = useRef(new Map<string, number>());
++    const [measureTick, setMeasureTick] = useState(0);
++
++    useLayoutEffect(() => {
++        if (!virtualize) {
++            return undefined;
++        }
++        const root = scrollRef.current;
++        if (!root) {
++            return undefined;
++        }
++        let frame = 0;
++        const sync = () => {
++            frame = 0;
++            // 量化滚动位置：每帧都换窗口会让整片行重渲染（framer-motion 检查 + 行高测量），
++            // 实测 63 帧里 Qre/offsetHeight 占 1.1s。窗口高度 = 视口 + 2*OVERSCAN(800px)，
++            // 量化 240px 仍有余量覆盖，提交次数降到 1/6。
++            const quantized =
++                Math.round(root.scrollTop / VIRTUAL_SCROLL_QUANT_PX) *
++                VIRTUAL_SCROLL_QUANT_PX;
++            setScrollTop(quantized);
++            setViewportHeight(root.clientHeight);
++        };
++        const onScroll = () => {
++            if (frame) {
++                return;
++            }
++            frame = window.requestAnimationFrame(sync);
++        };
++        sync();
++        root.addEventListener('scroll', onScroll, { passive: true });
++        const observer =
++            typeof ResizeObserver === 'function'
++                ? new ResizeObserver(sync)
++                : null;
++        observer?.observe(root);
++        return () => {
++            if (frame) {
++                window.cancelAnimationFrame(frame);
++            }
++            root.removeEventListener('scroll', onScroll);
++            observer?.disconnect();
++        };
++    }, [virtualize]);
++
++    const rowLayout = useMemo(() => {
++        const offsets = new Array<number>(virtualRows.length);
++        let total = 0;
++        for (let i = 0; i < virtualRows.length; i += 1) {
++            offsets[i] = total;
++            total +=
++                measuredHeights.current.get(virtualRows[i].key) ??
++                virtualRows[i].height;
++        }
++        return { offsets, total };
++        // measureTick：实测行高变化后重算
++    }, [virtualRows, measureTick]);
++
++    const windowRange = useMemo(() => {
++        if (!virtualize) {
++            return { start: 0, end: virtualRows.length };
++        }
++        const top = Math.max(0, scrollTop - VIRTUAL_OVERSCAN_PX);
++        const bottom =
++            scrollTop + (viewportHeight || 800) + VIRTUAL_OVERSCAN_PX;
++        let start = 0;
++        while (
++            start < virtualRows.length - 1 &&
++            rowLayout.offsets[start] +
++                (measuredHeights.current.get(virtualRows[start].key) ??
++                    virtualRows[start].height) <
++                top
++        ) {
++            start += 1;
++        }
++        let end = start;
++        while (end < virtualRows.length && rowLayout.offsets[end] < bottom) {
++            end += 1;
++        }
++        return {
++            start: Math.max(0, start - 2),
++            end: Math.min(virtualRows.length, end + 2)
++        };
++    }, [virtualize, virtualRows, rowLayout, scrollTop, viewportHeight]);
++
++    // 行高实测：用 ResizeObserver（回调在布局之后，不强制同步重排），
++    // 不能每帧读 offsetHeight —— 那会在滚动 setState 之后触发强制布局（实测 523ms/2.5s）。
++    const rowObserverRef = useRef<ResizeObserver | null>(null);
++    const pendingHeightsRef = useRef(new Map<string, number>());
++    const flushFrameRef = useRef(0);
++
++    const observeRow = useCallback((key: string, node: HTMLElement | null) => {
++        if (!node) {
++            return;
++        }
++        let observer = rowObserverRef.current;
++        if (!observer) {
++            observer = new ResizeObserver((entries) => {
++                for (const entry of entries) {
++                    const target = entry.target as HTMLElement;
++                    const rowKey = target.dataset.vrowKey;
++                    if (!rowKey) {
++                        continue;
++                    }
++                    const height =
++                        entry.borderBoxSize?.[0]?.blockSize ??
++                        entry.contentRect.height;
++                    if (height > 0) {
++                        pendingHeightsRef.current.set(rowKey, height);
++                    }
++                }
++                if (!flushFrameRef.current) {
++                    flushFrameRef.current = window.requestAnimationFrame(() => {
++                        flushFrameRef.current = 0;
++                        let changed = false;
++                        pendingHeightsRef.current.forEach((height, rowKey) => {
++                            const previous =
++                                measuredHeights.current.get(rowKey) ?? -1;
++                            if (Math.abs(previous - height) > 1) {
++                                measuredHeights.current.set(rowKey, height);
++                                changed = true;
++                            }
++                        });
++                        pendingHeightsRef.current.clear();
++                        if (changed) {
++                            setMeasureTick((tick) => tick + 1);
++                        }
++                    });
++                }
++            });
++            rowObserverRef.current = observer;
++        }
++        observer.observe(node);
++    }, []);
++
++    useEffect(
++        () => () => {
++            rowObserverRef.current?.disconnect();
++            rowObserverRef.current = null;
++            if (flushFrameRef.current) {
++                window.cancelAnimationFrame(flushFrameRef.current);
++                flushFrameRef.current = 0;
++            }
++        },
++        []
++    );
++
+     return (
+         <div className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-md border">
+             {scrolledAway ? (
+@@ -834,70 +1042,163 @@ export function GameLogSessionsView({
+             >
+                 <LogFilterContextMenu commands={filterCommands}>
+                     <div>
+-                        {dayGroups.map((group) => (
+-                            <section
+-                                key={
+-                                    group.dayKey ||
+-                                    `day:${group.entries[0]?.index ?? 0}`
+-                                }
++                        {virtualize ? (
++                            <div
++                                style={{
++                                    position: 'relative',
++                                    height: rowLayout.total
++                                }}
+                             >
+-                                {group.dayKey ? (
+-                                    <SessionDayDivider
+-                                        session={group.entries[0].session}
+-                                    />
+-                                ) : null}
+-                                {group.entries.map(({ index, session }) => {
+-                                    const sessionKey =
+-                                        getGameLogSessionKey(session);
+-                                    const elementKey =
+-                                        sessionKey || `session:${index}`;
+-                                    const isOpen = sessionKey
+-                                        ? (sessionOpenOverrides.get(
+-                                              sessionKey
+-                                          ) ?? defaultOpen)
+-                                        : defaultOpen;
+-                                    const estimatedHeight =
+-                                        SESSION_HEADER_ESTIMATE_PX +
+-                                        (isOpen
+-                                            ? estimateSessionBodyHeight(session)
+-                                            : 0);
+-                                    return (
+-                                        <div
+-                                            key={elementKey}
+-                                            data-session-key={elementKey}
+-                                            style={{
+-                                                contentVisibility: 'auto',
+-                                                containIntrinsicSize: `auto ${estimatedHeight}px`
+-                                            }}
+-                                        >
+-                                            <GameLogSessionSegment
+-                                                hasDayDivider={Boolean(
+-                                                    group.dayKey
+-                                                )}
+-                                                sessionKey={sessionKey}
+-                                                session={session}
+-                                                isLatest={index === 0}
+-                                                isLast={
+-                                                    index ===
+-                                                    sessions.length - 1
++                                {virtualRows
++                                    .slice(windowRange.start, windowRange.end)
++                                    .map((row, offset) => {
++                                        const absoluteTop =
++                                            rowLayout.offsets[
++                                                windowRange.start + offset
++                                            ];
++                                        if (row.kind === 'day') {
++                                            return (
++                                                <div
++                                                    key={row.key}
++                                                    data-vrow-key={row.key}
++                                                    ref={(node) =>
++                                                        observeRow(
++                                                            row.key,
++                                                            node
++                                                        )
++                                                    }
++                                                    style={{
++                                                        position: 'absolute',
++                                                        top: absoluteTop,
++                                                        left: 0,
++                                                        right: 0
++                                                    }}
++                                                >
++                                                    <SessionDayDivider
++                                                        session={row.session}
++                                                    />
++                                                </div>
++                                            );
++                                        }
++                                        return (
++                                            <div
++                                                key={row.key}
++                                                data-vrow-key={row.key}
++                                                data-session-key={row.key}
++                                                ref={(node) =>
++                                                    observeRow(row.key, node)
+                                                 }
+-                                                isGameRunning={isGameRunning}
+-                                                isOpen={isOpen}
+-                                                bodyMounted={
+-                                                    !nearSessionKeys ||
+-                                                    nearSessionKeys.has(
++                                                style={{
++                                                    position: 'absolute',
++                                                    top: absoluteTop,
++                                                    left: 0,
++                                                    right: 0
++                                                }}
++                                            >
++                                                <GameLogSessionSegment
++                                                    hasDayDivider={false}
++                                                    sessionKey={
++                                                        row.sessionKey
++                                                    }
++                                                    session={row.session}
++                                                    isLatest={row.index === 0}
++                                                    isLast={
++                                                        row.index ===
++                                                        sessions.length - 1
++                                                    }
++                                                    isGameRunning={
++                                                        isGameRunning
++                                                    }
++                                                    isOpen={row.isOpen}
++                                                    bodyMounted={
++                                                        !nearSessionKeys ||
++                                                        nearSessionKeys.has(
++                                                            row.key
++                                                        )
++                                                    }
++                                                    onOpenChange={
++                                                        onSessionOpenChange
++                                                    }
++                                                />
++                                            </div>
++                                        );
++                                    })}
++                            </div>
++                        ) : (
++                            dayGroups.map((group) => (
++                                <section
++                                    key={
++                                        group.dayKey ||
++                                        `day:${group.entries[0]?.index ?? 0}`
++                                    }
++                                >
++                                    {group.dayKey ? (
++                                        <SessionDayDivider
++                                            session={group.entries[0].session}
++                                        />
++                                    ) : null}
++                                    {group.entries.map(
++                                        ({ index, session }) => {
++                                            const sessionKey =
++                                                getGameLogSessionKey(session);
++                                            const elementKey =
++                                                sessionKey || `session:${index}`;
++                                            const isOpen = sessionKey
++                                                ? (sessionOpenOverrides.get(
++                                                      sessionKey
++                                                  ) ?? defaultOpen)
++                                                : defaultOpen;
++                                            const estimatedHeight =
++                                                SESSION_HEADER_ESTIMATE_PX +
++                                                (isOpen
++                                                    ? estimateSessionBodyHeight(
++                                                          session
++                                                      )
++                                                    : 0);
++                                            return (
++                                                <div
++                                                    key={elementKey}
++                                                    data-session-key={
+                                                         elementKey
+-                                                    )
+-                                                }
+-                                                onOpenChange={
+-                                                    onSessionOpenChange
+-                                                }
+-                                            />
+-                                        </div>
+-                                    );
+-                                })}
+-                            </section>
+-                        ))}
++                                                    }
++                                                    style={{
++                                                        contentVisibility:
++                                                            'auto',
++                                                        containIntrinsicSize: `auto ${estimatedHeight}px`
++                                                    }}
++                                                >
++                                                    <GameLogSessionSegment
++                                                        hasDayDivider={Boolean(
++                                                            group.dayKey
++                                                        )}
++                                                        sessionKey={sessionKey}
++                                                        session={session}
++                                                        isLatest={index === 0}
++                                                        isLast={
++                                                            index ===
++                                                            sessions.length - 1
++                                                        }
++                                                        isGameRunning={
++                                                            isGameRunning
++                                                        }
++                                                        isOpen={isOpen}
++                                                        bodyMounted={
++                                                            !nearSessionKeys ||
++                                                            nearSessionKeys.has(
++                                                                elementKey
++                                                            )
++                                                        }
++                                                        onOpenChange={
++                                                            onSessionOpenChange
++                                                        }
++                                                    />
++                                                </div>
++                                            );
++                                        }
++                                    )}
++                                </section>
++                            ))
++                        )}
+                     </div>
+                 </LogFilterContextMenu>
+                 <div
+diff --git a/src/features/instance-history/instance-activity/useInstanceActivityChartLifecycle.ts b/src/features/instance-history/instance-activity/useInstanceActivityChartLifecycle.ts
+index a02eb69..5c98bb8 100644
+--- a/src/features/instance-history/instance-activity/useInstanceActivityChartLifecycle.ts
++++ b/src/features/instance-history/instance-activity/useInstanceActivityChartLifecycle.ts
+@@ -43,6 +43,9 @@ export function useInstanceActivityChartLifecycle({
+     const chartThemeRef = useRef<string | null>(null);
+     const resizeObserverRef = useRef<ResizeObserver | null>(null);
+     const hasRenderedRef = useRef(false);
++    // 首屏不卡顿：echarts 初始化/配色计算在路由切换那一帧很贵（实测 history 首屏 300-500ms 长任务），
++    // 先让列表与骨架完成第一帧绘制，再在空闲时挂载图表（容器高度固定，布局不跳）。
++    const [chartReady, setChartReady] = useState(false);
+ 
+     const setMainChartElementRef = useCallback(
+         (node: HTMLDivElement | null) => {
+@@ -69,9 +72,50 @@ export function useInstanceActivityChartLifecycle({
+         };
+     }, []);
+ 
++    useEffect(() => {
++        if (!mainChartElement) {
++            setChartReady(false);
++            return;
++        }
++        let cancelled = false;
++        let idleId: number | undefined;
++        let timerId: ReturnType<typeof setTimeout> | undefined;
++        const rafId = requestAnimationFrame(() => {
++            if (cancelled) return;
++            const w = window as Window & {
++                requestIdleCallback?: (
++                    cb: () => void,
++                    opts?: { timeout: number }
++                ) => number;
++                cancelIdleCallback?: (id: number) => void;
++            };
++            if (typeof w.requestIdleCallback === 'function') {
++                idleId = w.requestIdleCallback(
++                    () => {
++                        if (!cancelled) setChartReady(true);
++                    },
++                    { timeout: 600 }
++                );
++            } else {
++                timerId = setTimeout(() => {
++                    if (!cancelled) setChartReady(true);
++                }, 120);
++            }
++        });
++        return () => {
++            cancelled = true;
++            cancelAnimationFrame(rafId);
++            const w = window as Window & {
++                cancelIdleCallback?: (id: number) => void;
++            };
++            if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
++            if (timerId !== undefined) clearTimeout(timerId);
++        };
++    }, [mainChartElement]);
++
+     useEffect(() => {
+         const element = chartElementRef.current;
+-        if (!mainChartElement || element !== mainChartElement || frozen) {
++        if (!chartReady || !mainChartElement || element !== mainChartElement || frozen) {
+             return;
+         }
+ 
+@@ -135,6 +179,7 @@ export function useInstanceActivityChartLifecycle({
+         });
+     }, [
+         barWidth,
++        chartReady,
+         chartRows,
+         frozen,
+         hour12,
+diff --git a/src/shared/utils/dateTime.ts b/src/shared/utils/dateTime.ts
+index 472a0af..498d61d 100644
+--- a/src/shared/utils/dateTime.ts
++++ b/src/shared/utils/dateTime.ts
+@@ -11,6 +11,7 @@ import {
+ import {
+     formatDateTimeValue,
+     formatIsoDateTime,
++    getDateTimeFormatter,
+     getRelativeTimeFormatter,
+     normalizeDateLocale
+ } from './dateTimeFormatters';
+@@ -81,37 +82,37 @@ function toLocalClock(
+     hour12: boolean,
+     includeSeconds = false
+ ) {
+-    return date.toLocaleTimeString(dateFormat, {
++    return getDateTimeFormatter(dateFormat, {
+         hour: 'numeric',
+         minute: '2-digit',
+         second: includeSeconds ? '2-digit' : undefined,
+         hourCycle: hour12 ? 'h12' : 'h23'
+-    });
++    }).format(date);
+ }
+ 
+ function toLocalShort(date: Date, dateFormat: string, hour12: boolean) {
+-    return date
+-        .toLocaleDateString(dateFormat, {
+-            month: 'short',
+-            day: 'numeric',
+-            hour: 'numeric',
+-            minute: '2-digit',
+-            hourCycle: hour12 ? 'h12' : 'h23'
+-        })
++    return getDateTimeFormatter(dateFormat, {
++        month: 'short',
++        day: 'numeric',
++        hour: 'numeric',
++        minute: '2-digit',
++        hourCycle: hour12 ? 'h12' : 'h23'
++    })
++        .format(date)
+         .replace(' AM', 'am')
+         .replace(' PM', 'pm')
+         .replace(',', '');
+ }
+ 
+ function toLocalLong(date: Date, dateFormat: string, hour12: boolean) {
+-    return date.toLocaleDateString(dateFormat, {
++    return getDateTimeFormatter(dateFormat, {
+         month: 'long',
+         day: 'numeric',
+         year: 'numeric',
+         hour: 'numeric',
+         minute: '2-digit',
+         hourCycle: hour12 ? 'h12' : 'h23'
+-    });
++    }).format(date);
+ }
+ 
+ function toLocalTime(date: Date, dateFormat: string, hour12: boolean) {
+@@ -119,20 +120,20 @@ function toLocalTime(date: Date, dateFormat: string, hour12: boolean) {
+ }
+ 
+ function toLocalDate(date: Date, dateFormat: string) {
+-    return date.toLocaleDateString(dateFormat, {
++    return getDateTimeFormatter(dateFormat, {
+         month: 'long',
+         day: 'numeric',
+         year: 'numeric'
+-    });
++    }).format(date);
+ }
+ 
+ function toLocalWeekdayDate(date: Date, dateFormat: string) {
+-    return date.toLocaleDateString(dateFormat, {
++    return getDateTimeFormatter(dateFormat, {
+         weekday: 'long',
+         month: 'long',
+         day: 'numeric',
+         year: 'numeric'
+-    });
++    }).format(date);
+ }
+ 
+ export function formatDateFilterWithPreferences(

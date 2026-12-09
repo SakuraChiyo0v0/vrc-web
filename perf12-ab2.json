@@ -1,0 +1,476 @@
+{
+  "#/game-log": {
+    "base": {
+      "first": {
+        "frames": 45,
+        "dur": 2035,
+        "busyAvg": 23.7,
+        "busyP95": 32.8,
+        "busyMax": 34.5,
+        "longTasks": 21,
+        "ltMax": 71,
+        "scrollHeight": 26004,
+        "clientHeight": 754,
+        "rows": 23
+      },
+      "second": {
+        "frames": 64,
+        "dur": 2084,
+        "busyAvg": 25,
+        "busyP95": 34,
+        "busyMax": 38.4,
+        "longTasks": 8,
+        "ltMax": 93,
+        "scrollHeight": 25853,
+        "clientHeight": 754,
+        "rows": 23
+      }
+    },
+    "noBlur": {
+      "first": {
+        "frames": 75,
+        "dur": 2096,
+        "busyAvg": 25.1,
+        "busyP95": 32.9,
+        "busyMax": 73.3,
+        "longTasks": 5,
+        "ltMax": 73,
+        "scrollHeight": 25759,
+        "clientHeight": 754,
+        "rows": 23
+      },
+      "second": {
+        "frames": 81,
+        "dur": 2075,
+        "busyAvg": 23.5,
+        "busyP95": 28.6,
+        "busyMax": 38.5,
+        "longTasks": 3,
+        "ltMax": 75,
+        "scrollHeight": 25682,
+        "clientHeight": 754,
+        "rows": 23
+      }
+    },
+    "noMask": {
+      "first": {
+        "frames": 79,
+        "dur": 2044,
+        "busyAvg": 25.5,
+        "busyP95": 32.1,
+        "busyMax": 35.9,
+        "longTasks": 0,
+        "ltMax": 0,
+        "scrollHeight": 25682,
+        "clientHeight": 754,
+        "rows": 23
+      },
+      "second": {
+        "frames": 85,
+        "dur": 2041,
+        "busyAvg": 22.6,
+        "busyP95": 27.3,
+        "busyMax": 37.7,
+        "longTasks": 2,
+        "ltMax": 77,
+        "scrollHeight": 25643,
+        "clientHeight": 754,
+        "rows": 23
+      }
+    },
+    "noShadow": {
+      "first": {
+        "frames": 85,
+        "dur": 2036,
+        "busyAvg": 23.6,
+        "busyP95": 30.1,
+        "busyMax": 35.4,
+        "longTasks": 0,
+        "ltMax": 0,
+        "scrollHeight": 25644,
+        "clientHeight": 754,
+        "rows": 23
+      },
+      "second": {
+        "frames": 73,
+        "dur": 2054,
+        "busyAvg": 26.8,
+        "busyP95": 36.7,
+        "busyMax": 41.5,
+        "longTasks": 1,
+        "ltMax": 84,
+        "scrollHeight": 25644,
+        "clientHeight": 754,
+        "rows": 23
+      }
+    },
+    "containRows": {
+      "first": {
+        "frames": 73,
+        "dur": 2055,
+        "busyAvg": 27.7,
+        "busyP95": 34.7,
+        "busyMax": 36.7,
+        "longTasks": 0,
+        "ltMax": 0,
+        "scrollHeight": 25644,
+        "clientHeight": 754,
+        "rows": 23
+      },
+      "second": {
+        "frames": 76,
+        "dur": 2059,
+        "busyAvg": 26.1,
+        "busyP95": 34.3,
+        "busyMax": 39.8,
+        "longTasks": 1,
+        "ltMax": 58,
+        "scrollHeight": 25644,
+        "clientHeight": 754,
+        "rows": 23
+      }
+    },
+    "containScroll": {
+      "first": {
+        "frames": 75,
+        "dur": 2074,
+        "busyAvg": 27.3,
+        "busyP95": 37,
+        "busyMax": 40.8,
+        "longTasks": 0,
+        "ltMax": 0,
+        "scrollHeight": 25644,
+        "clientHeight": 754,
+        "rows": 23
+      },
+      "second": {
+        "frames": 65,
+        "dur": 2041,
+        "busyAvg": 29.9,
+        "busyP95": 43.6,
+        "busyMax": 48.9,
+        "longTasks": 1,
+        "ltMax": 81,
+        "scrollHeight": 25644,
+        "clientHeight": 754,
+        "rows": 23
+      }
+    }
+  },
+  "#/instance-history": {
+    "base": {
+      "first": {
+        "frames": 26,
+        "dur": 2117,
+        "busyAvg": 56.1,
+        "busyP95": 121.2,
+        "busyMax": 124.1,
+        "longTasks": 20,
+        "ltMax": 148,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      },
+      "second": {
+        "frames": 30,
+        "dur": 2066,
+        "busyAvg": 59.9,
+        "busyP95": 97.5,
+        "busyMax": 115.9,
+        "longTasks": 26,
+        "ltMax": 106,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      }
+    },
+    "noBlur": {
+      "first": {
+        "frames": 36,
+        "dur": 2006,
+        "busyAvg": 52.3,
+        "busyP95": 83.5,
+        "busyMax": 110.7,
+        "longTasks": 16,
+        "ltMax": 102,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      },
+      "second": {
+        "frames": 35,
+        "dur": 2133,
+        "busyAvg": 56.8,
+        "busyP95": 79.8,
+        "busyMax": 86.5,
+        "longTasks": 27,
+        "ltMax": 82,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      }
+    },
+    "noMask": {
+      "first": {
+        "frames": 38,
+        "dur": 2125,
+        "busyAvg": 52,
+        "busyP95": 65.8,
+        "busyMax": 68.6,
+        "longTasks": 12,
+        "ltMax": 85,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      },
+      "second": {
+        "frames": 40,
+        "dur": 2132,
+        "busyAvg": 48.5,
+        "busyP95": 67.5,
+        "busyMax": 98.4,
+        "longTasks": 15,
+        "ltMax": 86,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      }
+    },
+    "noShadow": {
+      "first": {
+        "frames": 38,
+        "dur": 2080,
+        "busyAvg": 51.9,
+        "busyP95": 64.3,
+        "busyMax": 81.1,
+        "longTasks": 17,
+        "ltMax": 78,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      },
+      "second": {
+        "frames": 36,
+        "dur": 2082,
+        "busyAvg": 54.1,
+        "busyP95": 77.4,
+        "busyMax": 78.2,
+        "longTasks": 18,
+        "ltMax": 74,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      }
+    },
+    "containRows": {
+      "first": {
+        "frames": 37,
+        "dur": 2051,
+        "busyAvg": 51.7,
+        "busyP95": 70.1,
+        "busyMax": 77,
+        "longTasks": 18,
+        "ltMax": 88,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      },
+      "second": {
+        "frames": 36,
+        "dur": 2057,
+        "busyAvg": 53.5,
+        "busyP95": 75.9,
+        "busyMax": 76.4,
+        "longTasks": 20,
+        "ltMax": 73,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      }
+    },
+    "containScroll": {
+      "first": {
+        "frames": 32,
+        "dur": 2146,
+        "busyAvg": 60.3,
+        "busyP95": 89.6,
+        "busyMax": 111.9,
+        "longTasks": 27,
+        "ltMax": 100,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      },
+      "second": {
+        "frames": 37,
+        "dur": 2102,
+        "busyAvg": 53.8,
+        "busyP95": 74,
+        "busyMax": 79.9,
+        "longTasks": 21,
+        "ltMax": 76,
+        "scrollHeight": 43866,
+        "clientHeight": 730,
+        "rows": 23
+      }
+    }
+  },
+  "#/friends": {
+    "base": {
+      "first": {
+        "frames": 24,
+        "dur": 2062,
+        "busyAvg": 63.5,
+        "busyP95": 160.8,
+        "busyMax": 461.5,
+        "longTasks": 19,
+        "ltMax": 447,
+        "scrollHeight": 9236,
+        "clientHeight": 704,
+        "rows": 30
+      },
+      "second": {
+        "frames": 42,
+        "dur": 2114,
+        "busyAvg": 42,
+        "busyP95": 66.1,
+        "busyMax": 94.3,
+        "longTasks": 14,
+        "ltMax": 80,
+        "scrollHeight": 9250,
+        "clientHeight": 704,
+        "rows": 30
+      }
+    },
+    "noBlur": {
+      "first": {
+        "frames": 46,
+        "dur": 2069,
+        "busyAvg": 37.7,
+        "busyP95": 58.9,
+        "busyMax": 75.2,
+        "longTasks": 7,
+        "ltMax": 105,
+        "scrollHeight": 9253,
+        "clientHeight": 704,
+        "rows": 30
+      },
+      "second": {
+        "frames": 50,
+        "dur": 2097,
+        "busyAvg": 36.5,
+        "busyP95": 58,
+        "busyMax": 102.9,
+        "longTasks": 5,
+        "ltMax": 97,
+        "scrollHeight": 9256,
+        "clientHeight": 704,
+        "rows": 30
+      }
+    },
+    "noMask": {
+      "first": {
+        "frames": 58,
+        "dur": 2048,
+        "busyAvg": 30.6,
+        "busyP95": 46.3,
+        "busyMax": 51.7,
+        "longTasks": 1,
+        "ltMax": 73,
+        "scrollHeight": 9262,
+        "clientHeight": 704,
+        "rows": 30
+      },
+      "second": {
+        "frames": 58,
+        "dur": 2055,
+        "busyAvg": 30.9,
+        "busyP95": 45.1,
+        "busyMax": 47.7,
+        "longTasks": 1,
+        "ltMax": 59,
+        "scrollHeight": 9262,
+        "clientHeight": 704,
+        "rows": 30
+      }
+    },
+    "noShadow": {
+      "first": {
+        "frames": 52,
+        "dur": 2038,
+        "busyAvg": 33.3,
+        "busyP95": 51.1,
+        "busyMax": 51.6,
+        "longTasks": 1,
+        "ltMax": 90,
+        "scrollHeight": 9262,
+        "clientHeight": 704,
+        "rows": 30
+      },
+      "second": {
+        "frames": 58,
+        "dur": 2041,
+        "busyAvg": 30.8,
+        "busyP95": 49.2,
+        "busyMax": 52.9,
+        "longTasks": 0,
+        "ltMax": 0,
+        "scrollHeight": 9262,
+        "clientHeight": 704,
+        "rows": 30
+      }
+    },
+    "containRows": {
+      "first": {
+        "frames": 58,
+        "dur": 2059,
+        "busyAvg": 30.7,
+        "busyP95": 47.1,
+        "busyMax": 55.8,
+        "longTasks": 2,
+        "ltMax": 75,
+        "scrollHeight": 9262,
+        "clientHeight": 704,
+        "rows": 30
+      },
+      "second": {
+        "frames": 59,
+        "dur": 2023,
+        "busyAvg": 29.8,
+        "busyP95": 49.2,
+        "busyMax": 64.9,
+        "longTasks": 3,
+        "ltMax": 61,
+        "scrollHeight": 9262,
+        "clientHeight": 704,
+        "rows": 30
+      }
+    },
+    "containScroll": {
+      "first": {
+        "frames": 42,
+        "dur": 2073,
+        "busyAvg": 42.2,
+        "busyP95": 83.6,
+        "busyMax": 88.9,
+        "longTasks": 14,
+        "ltMax": 77,
+        "scrollHeight": 9262,
+        "clientHeight": 704,
+        "rows": 30
+      },
+      "second": {
+        "frames": 54,
+        "dur": 2053,
+        "busyAvg": 33.1,
+        "busyP95": 53.9,
+        "busyMax": 59.5,
+        "longTasks": 3,
+        "ltMax": 55,
+        "scrollHeight": 9262,
+        "clientHeight": 704,
+        "rows": 30
+      }
+    }
+  }
+}

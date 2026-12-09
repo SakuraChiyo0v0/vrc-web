@@ -1,0 +1,1 @@
+import{d as e,m as t}from"./index-Sqx6_euZ.js";var n=t(e(),1);function r(e,t){let[r,i]=(0,n.useState)(()=>({resetKey:t,visited:new Set([e])}));if(r.resetKey!==t){let n={resetKey:t,visited:new Set([e])};return i(n),n.visited}if(!r.visited.has(e)){let n={resetKey:t,visited:new Set([...r.visited,e])};return i(n),n.visited}return r.visited}export{r as t};

@@ -1,0 +1,20 @@
+
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const pw = (() => { try { return require('playwright'); } catch { return createRequire('/opt/data/cache/hermes-daily-template/package.json')('playwright'); } })();
+const base = 'http://192.168.31.254:8793/vrcx';
+const CHROME = '/opt/data/cache/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser = await pw.chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const page = await (await browser.newContext({ viewport: { width: 1400, height: 950 } })).newPage();
+await page.goto(`${base}/#/feed`, { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(9000);
+const me = page.locator('button[aria-label*="SakuraChiyoQAQ"]').first();
+console.log('me buttons', await page.locator('button[aria-label*="SakuraChiyoQAQ"]').count());
+await me.click({ force: true });
+await page.waitForTimeout(2500);
+const dlg = page.locator('[role="dialog"]').first();
+console.log('dialog', await dlg.count(), (await dlg.count()) ? (await dlg.innerText()).slice(0, 800) : '');
+const btns = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"] button, [role="dialog"] [role="menuitem"]')].map((b) => ({ t: (b.innerText || '').trim().slice(0, 40), a: b.getAttribute('aria-label') || '' })).filter((b) => b.t || b.a));
+console.log(JSON.stringify(btns).slice(0, 3000));
+await page.screenshot({ path: '/opt/data/cache/scratch/p7-me.png' });
+await browser.close();

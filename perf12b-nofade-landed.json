@@ -1,0 +1,159 @@
+{
+  "base": "http://127.0.0.1:19450/vrcx",
+  "targets": {
+    "friends": 1100,
+    "sessions": 260,
+    "history": 1200
+  },
+  "pages": {
+    "#/friends": {
+      "cold": {
+        "longTasks": 15,
+        "blockingMs": 1802
+      },
+      "idle": {
+        "thread": "171412:171412",
+        "events": 5246,
+        "busyMs": 764,
+        "worstTaskMs": 66,
+        "longTasks": 2,
+        "budgetPerFrameMs": 5.1,
+        "bucketsMs": {
+          "js": 34,
+          "style": 404,
+          "layout": 28,
+          "paint": 55,
+          "event": 18,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 8574,
+        "rows": 58,
+        "frames": 118,
+        "landed": 4720
+      },
+      "trace": {
+        "thread": "171412:171412",
+        "events": 11828,
+        "busyMs": 1786,
+        "worstTaskMs": 147,
+        "longTasks": 8,
+        "budgetPerFrameMs": 11.9,
+        "bucketsMs": {
+          "js": 971,
+          "style": 687,
+          "layout": 167,
+          "paint": 116,
+          "event": 36,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 1022,
+      "verdict": "FAIL"
+    },
+    "#/game-log": {
+      "cold": {
+        "longTasks": 32,
+        "blockingMs": 2775
+      },
+      "idle": {
+        "thread": "171412:171412",
+        "events": 321,
+        "busyMs": 93,
+        "worstTaskMs": 59,
+        "longTasks": 1,
+        "budgetPerFrameMs": 0.6,
+        "bucketsMs": {
+          "js": 9,
+          "style": 40,
+          "layout": 2,
+          "paint": 5,
+          "event": 0,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 25460,
+        "rows": 30,
+        "frames": 65,
+        "landed": 2600
+      },
+      "trace": {
+        "thread": "171412:171412",
+        "events": 7539,
+        "busyMs": 2690,
+        "worstTaskMs": 96,
+        "longTasks": 20,
+        "budgetPerFrameMs": 17.9,
+        "bucketsMs": {
+          "js": 216,
+          "style": 1036,
+          "layout": 46,
+          "paint": 137,
+          "event": 11,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 2597,
+      "verdict": "FAIL"
+    },
+    "#/instance-history": {
+      "cold": {
+        "longTasks": 63,
+        "blockingMs": 4566
+      },
+      "idle": {
+        "thread": "171412:171412",
+        "events": 96,
+        "busyMs": 3,
+        "worstTaskMs": 1,
+        "longTasks": 0,
+        "budgetPerFrameMs": 0,
+        "bucketsMs": {
+          "js": 1,
+          "style": 0,
+          "layout": 0,
+          "paint": 0,
+          "event": 0,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 43136,
+        "rows": 30,
+        "frames": 119,
+        "landed": 4760
+      },
+      "trace": {
+        "thread": "171412:171412",
+        "events": 8088,
+        "busyMs": 1580,
+        "worstTaskMs": 79,
+        "longTasks": 16,
+        "budgetPerFrameMs": 10.5,
+        "bucketsMs": {
+          "js": 1075,
+          "style": 569,
+          "layout": 30,
+          "paint": 63,
+          "event": 27,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 1577,
+      "verdict": "FAIL"
+    }
+  },
+  "inflate": {
+    "friends": 930,
+    "sessions": 260,
+    "history": 1200
+  }
+}

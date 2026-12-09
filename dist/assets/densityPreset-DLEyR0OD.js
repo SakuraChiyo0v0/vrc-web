@@ -1,0 +1,1 @@
+function e(e,t){let n=new Set(Object.keys(t));function r(e){return n.has(e)}function i(t){let n=typeof t==`string`?t.trim():``;return r(n)?n:e}function a(e){return t[i(e)]}return{sanitize:i,getConfig:a}}export{e as t};

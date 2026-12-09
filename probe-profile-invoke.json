@@ -1,0 +1,258 @@
+[
+ {
+  "cmd": "app__startup_bootstrap_snapshot_get",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__notification_activity_filters_get",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__set_tray_icon_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "app__set_taskbar_overlay_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "app__set_tray_icon_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "app__set_taskbar_overlay_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "app__set_tray_icon_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "app__set_taskbar_overlay_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "app__runtime_background_job_record",
+  "args": "{\"input\":{\"owner\":\"frontend\",\"detail\":\"Running startup registry maintenance.\",\"name\":\"startupMaintenance\",\"status\":\"running\"}}"
+ },
+ {
+  "cmd": "app__integration_api_status",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__registry_backup_maintenance_run",
+  "args": "{\"reason\":\"foreground-startup\"}"
+ },
+ {
+  "cmd": "app__feed_logger_status",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__backend_runtime_combined_snapshot_get",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__runtime_background_job_record",
+  "args": "{\"input\":{\"owner\":\"frontend\",\"detail\":\"Running startup registry maintenance.\",\"name\":\"startupMaintenance\",\"status\":\"completed\"}}"
+ },
+ {
+  "cmd": "app__vrchat_auth_config_get",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__ingest_user_facts",
+  "args": "{\"entries\":[{\"user\":{\"id\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"displayName\":\"SakuraChiyoQAQ\"},\"source\":\"currentUser\",\"isFriend\":false,\"isCurrentUser\":true}]}"
+ },
+ {
+  "cmd": "app__runtime_group_instances_refresh",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__notification_list_query",
+  "args": "{\"query\":{\"userId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"search\":\"\",\"filters\":[],\"perTableLimit\":1000,\"limit\":500,\"includeUnseen\":true,\"cursor\":null}}"
+ },
+ {
+  "cmd": "plugin:fs|mkdir",
+  "args": "{\"path\":\"\",\"options\":{\"baseDir\":16,\"recursive\":true}}"
+ },
+ {
+  "cmd": "app__take_tray_shortcut_startup_failure",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__game_log_query",
+  "args": "{\"query\":{\"kind\":\"instanceJoinHistory\",\"params\":{\"userId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"createdAt\":\"2026-11-29T07:03:51.426Z\"}}}"
+ },
+ {
+  "cmd": "app__set_tray_icon_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "app__set_taskbar_overlay_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "app__get_app_data_dir_state",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__ancillary_runtime_snapshot_get",
+  "args": "{}"
+ },
+ {
+  "cmd": "plugin:fs|write_text_file",
+  "args": "{\"0\":123,\"1\":34,\"2\":108,\"3\":97,\"4\":115,\"5\":116,\"6\":82,\"7\":111,\"8\":117,\"9\":116,\"10\":101,\"11\":34,\"12\":58,\"13\":34,\"14\":47,\"15\":102,\"16\":114,\"17\":105,\"18\":101,\"19\":110,\"20\":100,\"21\":115,\"22\":45,\"23\":108,\"24\":111,\"25\":99,\"26\":97,\"27\":116,\"28\":105,\"29\":111,\"30\":110,\"31\":115,\"32\":34,\"33\":44,\"34\":34,\"35\":10"
+ },
+ {
+  "cmd": "app__is_game_running",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__registry_backup_maintenance_run",
+  "args": "{\"reason\":\"foreground-update\"}"
+ },
+ {
+  "cmd": "app__favorite_import_status",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__background_image_state_get",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__shared_collection_import_status",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__notification_sync",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__chatbox_editor_state_get",
+  "args": "{}"
+ },
+ {
+  "cmd": "app__chatbox_status_get",
+  "args": "{}"
+ },
+ {
+  "cmd": "plugin:fs|mkdir",
+  "args": "{\"path\":\"\",\"options\":{\"baseDir\":16,\"recursive\":true}}"
+ },
+ {
+  "cmd": "app__notification_list_query",
+  "args": "{\"query\":{\"userId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"search\":\"\",\"filters\":[],\"perTableLimit\":1000,\"limit\":500,\"includeUnseen\":true,\"cursor\":null}}"
+ },
+ {
+  "cmd": "plugin:fs|write_text_file",
+  "args": "{\"0\":123,\"1\":34,\"2\":108,\"3\":97,\"4\":115,\"5\":116,\"6\":82,\"7\":111,\"8\":117,\"9\":116,\"10\":101,\"11\":34,\"12\":58,\"13\":34,\"14\":47,\"15\":102,\"16\":114,\"17\":105,\"18\":101,\"19\":110,\"20\":100,\"21\":115,\"22\":45,\"23\":108,\"24\":111,\"25\":99,\"26\":97,\"27\":116,\"28\":105,\"29\":111,\"30\":110,\"31\":115,\"32\":34,\"33\":44,\"34\":34,\"35\":10"
+ },
+ {
+  "cmd": "app__set_tray_icon_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "app__set_taskbar_overlay_notification",
+  "args": "{\"notify\":false}"
+ },
+ {
+  "cmd": "plugin:fs|mkdir",
+  "args": "{\"path\":\"\",\"options\":{\"baseDir\":16,\"recursive\":true}}"
+ },
+ {
+  "cmd": "plugin:fs|write_text_file",
+  "args": "{\"0\":123,\"1\":34,\"2\":108,\"3\":97,\"4\":115,\"5\":116,\"6\":82,\"7\":111,\"8\":117,\"9\":116,\"10\":101,\"11\":34,\"12\":58,\"13\":34,\"14\":47,\"15\":102,\"16\":114,\"17\":105,\"18\":101,\"19\":110,\"20\":100,\"21\":115,\"22\":45,\"23\":108,\"24\":111,\"25\":99,\"26\":97,\"27\":116,\"28\":105,\"29\":111,\"30\":110,\"31\":115,\"32\":34,\"33\":44,\"34\":34,\"35\":10"
+ },
+ {
+  "cmd": "app__browse_history_record",
+  "args": "{\"input\":{\"ownerUserId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"entityKind\":\"user\",\"entityId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"title\":\"一只小惊鸽\",\"imageUrl\":\"https://api.vrchat.cloud/api/1/image/file_237b4c84-e909-4432-b9f0-5924e3699295/1/256\",\"recordVisit\":true}}"
+ },
+ {
+  "cmd": "app__ingest_user_facts",
+  "args": "{\"entries\":[{\"user\":{\"id\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"displayName\":\"一只小惊鸽\",\"iconUrl\":\"https://api.vrchat.cloud/api/1/image/file_237b4c84-e909-4432-b9f0-5924e3699295/1/256\",\"currentAvatarThumbnailImageUrl\":\"https://api.vrchat.cloud/api/1/image/file_237b4c84-e909-4432-b9f0-5924e3699295"
+ },
+ {
+  "cmd": "app__world_get",
+  "args": "{\"input\":{\"worldId\":\"wrld_cd889cc0-f70c-4a08-aa19-c453825c8b70\",\"force\":false,\"full\":false}}"
+ },
+ {
+  "cmd": "app__file_metadata_get",
+  "args": "{\"fileUrlOrId\":\"https://api.vrchat.cloud/api/1/image/file_237b4c84-e909-4432-b9f0-5924e3699295/1/256\"}"
+ },
+ {
+  "cmd": "app__user_dialog_tab_counts_get",
+  "args": "{\"input\":{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"avatarReleaseStatus\":\"all\",\"includeMutualFriends\":true,\"force\":false}}"
+ },
+ {
+  "cmd": "app__browse_history_record",
+  "args": "{\"input\":{\"ownerUserId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"entityKind\":\"user\",\"entityId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"title\":\"一只小惊鸽\",\"imageUrl\":\"https://api.vrchat.cloud/api/1/image/file_237b4c84-e909-4432-b9f0-5924e3699295/1/256\",\"recordVisit\":false}}"
+ },
+ {
+  "cmd": "app__vrchat_user_profile_get",
+  "args": "{\"input\":{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"asSelf\":false}}"
+ },
+ {
+  "cmd": "app__vrchat_friend_status_get",
+  "args": "{\"input\":{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\"}}"
+ },
+ {
+  "cmd": "app__vrchat_user_get",
+  "args": "{\"input\":{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"force\":false,\"dialog\":true,\"isFriend\":true}}"
+ },
+ {
+  "cmd": "app__vrchat_instance_get",
+  "args": "{\"input\":{\"worldId\":\"wrld_cd889cc0-f70c-4a08-aa19-c453825c8b70\",\"instanceId\":\"21716~hidden(usr_5c585efb-6393-4592-bc03-76686c74bd34)~region(jp)\"}}"
+ },
+ {
+  "cmd": "app__user_tables_ensure",
+  "args": "{\"userId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\"}"
+ },
+ {
+  "cmd": "app__moderation_sync_refresh",
+  "args": "{\"input\":{\"userId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"endpoint\":\"https://api.vrchat.cloud/api/1\"}}"
+ },
+ {
+  "cmd": "app__get_vrchat_user_moderation",
+  "args": "{\"currentUserId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\"}"
+ },
+ {
+  "cmd": "app__vrchat_user_represented_group_get",
+  "args": "{\"input\":{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\"}}"
+ },
+ {
+  "cmd": "app__game_log_query",
+  "args": "{\"query\":{\"kind\":\"userStats\",\"params\":{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"displayName\":\"一只小惊鸽\",\"inCurrentWorld\":false}}}"
+ },
+ {
+  "cmd": "app__friend_log_history_query",
+  "args": "{\"query\":{\"userId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"targetUserId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"types\":[\"Friend\",\"Unfriend\",\"DisplayName\"],\"excludedTypes\":[],\"dateFrom\":\"\",\"dateTo\":\"\",\"cursor\":null,\"limit\":null}}"
+ },
+ {
+  "cmd": "app__memo_get_user",
+  "args": "{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\"}"
+ },
+ {
+  "cmd": "app__ingest_user_facts",
+  "args": "{\"entries\":[{\"user\":{\"id\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"displayName\":\"一只小惊鸽\",\"iconUrl\":\"https://api.vrchat.cloud/api/1/image/file_237b4c84-e909-4432-b9f0-5924e3699295/1/256\",\"currentAvatarThumbnailImageUrl\":\"https://api.vrchat.cloud/api/1/image/file_237b4c84-e909-4432-b9f0-5924e3699295"
+ },
+ {
+  "cmd": "app__local_moderation_get",
+  "args": "{\"ownerUserId\":\"usr_be86c970-b8be-4953-8d06-b34be669e566\",\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\"}"
+ },
+ {
+  "cmd": "app__user_dialog_tab_counts_get",
+  "args": "{\"input\":{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"avatarReleaseStatus\":\"all\",\"includeMutualFriends\":true,\"force\":false}}"
+ },
+ {
+  "cmd": "app__vrchat_user_profile_get",
+  "args": "{\"input\":{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\",\"asSelf\":false}}"
+ },
+ {
+  "cmd": "app__vrchat_instance_get",
+  "args": "{\"input\":{\"worldId\":\"wrld_cd889cc0-f70c-4a08-aa19-c453825c8b70\",\"instanceId\":\"21716~hidden(usr_5c585efb-6393-4592-bc03-76686c74bd34)~region(jp)\"}}"
+ },
+ {
+  "cmd": "app__vrchat_user_represented_group_get",
+  "args": "{\"input\":{\"userId\":\"usr_5c585efb-6393-4592-bc03-76686c74bd34\"}}"
+ }
+]

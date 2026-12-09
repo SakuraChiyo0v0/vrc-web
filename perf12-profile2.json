@@ -1,0 +1,365 @@
+{
+ "#/friends": {
+  "scrollInfo": {
+   "kind": "inner",
+   "room": 58101,
+   "rows": 50
+  },
+  "r": {
+   "frames": 102,
+   "ms": 2524,
+   "landed": 4080
+  },
+  "total": 2773,
+  "byUrl": [
+   [
+    "(native)",
+    2228
+   ],
+   [
+    "App-BgGTMhA2.js",
+    304
+   ],
+   [
+    "index-Sqx6_euZ.js",
+    152
+   ],
+   [
+    "i18nService-DiNvj6S7.js",
+    28
+   ],
+   [
+    "useVirtualSidebarRows-UXYdEY5x.js",
+    23
+   ],
+   [
+    "AppShellLayout-BjpoIo_V.js",
+    14
+   ],
+   [
+    "shim.js",
+    14
+   ],
+   [
+    "dialogStore-Bfys7vI3.js",
+    3
+   ]
+  ],
+  "top": [
+   [
+    "(native) :: (program) @-1",
+    1141
+   ],
+   [
+    "(native) :: get offsetHeight @-1",
+    530
+   ],
+   [
+    "(native) :: (idle) @-1",
+    417
+   ],
+   [
+    "App-BgGTMhA2.js :: (anon) @123",
+    82
+   ],
+   [
+    "App-BgGTMhA2.js :: entries @123",
+    78
+   ],
+   [
+    "(native) :: (garbage collector) @-1",
+    56
+   ],
+   [
+    "(native) :: fetch @-1",
+    38
+   ],
+   [
+    "App-BgGTMhA2.js :: jI @123",
+    24
+   ],
+   [
+    "useVirtualSidebarRows-UXYdEY5x.js :: (anon) @0",
+    22
+   ],
+   [
+    "(native) :: step @6",
+    21
+   ],
+   [
+    "shim.js :: invoke @178",
+    14
+   ],
+   [
+    "index-Sqx6_euZ.js :: os @8",
+    10
+   ],
+   [
+    "App-BgGTMhA2.js :: (anon) @103",
+    10
+   ],
+   [
+    "index-Sqx6_euZ.js :: a.call.t.get @1",
+    8
+   ],
+   [
+    "App-BgGTMhA2.js :: (anon) @16",
+    7
+   ],
+   [
+    "index-Sqx6_euZ.js :: Cn @8",
+    6
+   ],
+   [
+    "(native) :: setAttribute @-1",
+    6
+   ],
+   [
+    "index-Sqx6_euZ.js :: Ss @8",
+    6
+   ]
+  ]
+ },
+ "#/game-log": {
+  "scrollInfo": {
+   "kind": "inner",
+   "room": 58143,
+   "rows": 30
+  },
+  "r": {
+   "frames": 106,
+   "ms": 2509,
+   "landed": 4240
+  },
+  "total": 2656,
+  "byUrl": [
+   [
+    "(native)",
+    2332
+   ],
+   [
+    "App-BgGTMhA2.js",
+    173
+   ],
+   [
+    "index-Sqx6_euZ.js",
+    101
+   ],
+   [
+    "shim.js",
+    15
+   ],
+   [
+    "AppShellLayout-BjpoIo_V.js",
+    13
+   ],
+   [
+    "i18nService-DiNvj6S7.js",
+    11
+   ],
+   [
+    "dialogStore-Bfys7vI3.js",
+    5
+   ],
+   [
+    "useVirtualSidebarRows-UXYdEY5x.js",
+    3
+   ]
+  ],
+  "top": [
+   [
+    "(native) :: (program) @-1",
+    1476
+   ],
+   [
+    "(native) :: get offsetHeight @-1",
+    523
+   ],
+   [
+    "(native) :: (idle) @-1",
+    240
+   ],
+   [
+    "App-BgGTMhA2.js :: (anon) @123",
+    48
+   ],
+   [
+    "App-BgGTMhA2.js :: entries @123",
+    43
+   ],
+   [
+    "(native) :: fetch @-1",
+    37
+   ],
+   [
+    "(native) :: (garbage collector) @-1",
+    24
+   ],
+   [
+    "App-BgGTMhA2.js :: jI @123",
+    16
+   ],
+   [
+    "shim.js :: invoke @178",
+    14
+   ],
+   [
+    "(native) :: setAttribute @-1",
+    10
+   ],
+   [
+    "index-Sqx6_euZ.js :: os @8",
+    8
+   ],
+   [
+    "AppShellLayout-BjpoIo_V.js :: Cs @0",
+    6
+   ],
+   [
+    "index-Sqx6_euZ.js :: useState @8",
+    6
+   ],
+   [
+    "(native) :: removeChild @-1",
+    5
+   ],
+   [
+    "App-BgGTMhA2.js :: Oy @16",
+    5
+   ],
+   [
+    "index-Sqx6_euZ.js :: _l @8",
+    4
+   ],
+   [
+    "App-BgGTMhA2.js :: (anon) @16",
+    4
+   ],
+   [
+    "index-Sqx6_euZ.js :: Cn @8",
+    3
+   ]
+  ]
+ },
+ "#/instance-history": {
+  "scrollInfo": {
+   "kind": "inner",
+   "room": 58143,
+   "rows": 30
+  },
+  "r": {
+   "frames": 124,
+   "ms": 2507,
+   "landed": 4960
+  },
+  "total": 2803,
+  "byUrl": [
+   [
+    "(native)",
+    2394
+   ],
+   [
+    "App-BgGTMhA2.js",
+    220
+   ],
+   [
+    "index-Sqx6_euZ.js",
+    128
+   ],
+   [
+    "i18nService-DiNvj6S7.js",
+    18
+   ],
+   [
+    "shim.js",
+    13
+   ],
+   [
+    "AppShellLayout-BjpoIo_V.js",
+    12
+   ],
+   [
+    "useVirtualSidebarRows-UXYdEY5x.js",
+    9
+   ],
+   [
+    "UserHoverCard-CZQRHveS.js",
+    2
+   ]
+  ],
+  "top": [
+   [
+    "(native) :: (idle) @-1",
+    796
+   ],
+   [
+    "(native) :: (program) @-1",
+    795
+   ],
+   [
+    "(native) :: get offsetHeight @-1",
+    590
+   ],
+   [
+    "(native) :: (garbage collector) @-1",
+    145
+   ],
+   [
+    "App-BgGTMhA2.js :: entries @123",
+    64
+   ],
+   [
+    "App-BgGTMhA2.js :: (anon) @123",
+    59
+   ],
+   [
+    "(native) :: fetch @-1",
+    28
+   ],
+   [
+    "App-BgGTMhA2.js :: jI @123",
+    21
+   ],
+   [
+    "shim.js :: invoke @178",
+    12
+   ],
+   [
+    "(native) :: step @6",
+    10
+   ],
+   [
+    "(native) :: setAttribute @-1",
+    9
+   ],
+   [
+    "index-Sqx6_euZ.js :: Cn @8",
+    7
+   ],
+   [
+    "(native) :: removeChild @-1",
+    7
+   ],
+   [
+    "useVirtualSidebarRows-UXYdEY5x.js :: (anon) @0",
+    7
+   ],
+   [
+    "App-BgGTMhA2.js :: (anon) @16",
+    6
+   ],
+   [
+    "index-Sqx6_euZ.js :: Cl @8",
+    5
+   ],
+   [
+    "index-Sqx6_euZ.js :: os @8",
+    5
+   ],
+   [
+    "App-BgGTMhA2.js :: (anon) @103",
+    5
+   ]
+  ]
+ }
+}

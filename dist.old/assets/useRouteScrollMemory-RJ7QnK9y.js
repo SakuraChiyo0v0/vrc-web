@@ -1,0 +1,1 @@
+import{d as e,m as t}from"./index-Sqx6_euZ.js";var n=t(e(),1),r=new Map;function i(e,t,i=!0){(0,n.useLayoutEffect)(()=>{let n=e.current;if(!n||!i)return;let a=r.get(t)??0;a>0&&n.scrollHeight-n.clientHeight>=a&&(n.scrollTop=a);let o=()=>{r.set(t,n.scrollTop)};return n.addEventListener(`scroll`,o,{passive:!0}),()=>{n.removeEventListener(`scroll`,o)}},[i,t,e])}export{i as t};

@@ -1,0 +1,1 @@
+import{d as e,m as t}from"./index-Sqx6_euZ.js";var n=(0,t(e(),1).memo)(function({children:e}){return e},(e,t)=>!e.active&&!t.active);export{n as t};

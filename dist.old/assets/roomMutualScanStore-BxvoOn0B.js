@@ -1,0 +1,1 @@
+import{n as e}from"./dialogStore-Bfys7vI3.js";var t=e(e=>({running:!1,setRunning(t){e({running:t})}}));export{t};

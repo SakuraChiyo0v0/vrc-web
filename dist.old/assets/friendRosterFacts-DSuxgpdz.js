@@ -1,0 +1,1 @@
+var e=[`$trustLevel`,`$trustClass`,`$trustSortNum`,`$isModerator`,`$isTroll`,`$isProbableTroll`];function t(t,n){if(!n)return t;let r=null;for(let i of e){let e=n[i];e!=null&&e!==t[i]&&(r||={...t},Object.assign(r,{[i]:e}))}return r??t}function n(e,n){let r=null;for(let i of Object.keys(e)){let a=e[i],o=t(a,n[i]);o!==a&&(r||={...e},r[i]=o)}return r??e}export{n,t};

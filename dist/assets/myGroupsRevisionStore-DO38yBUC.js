@@ -1,0 +1,1 @@
+import{n as e}from"./dialogStore-DopuFqgf.js";var t=e(e=>({revision:0,bumpRevision(){e(e=>({revision:e.revision+1}))}}));export{t};

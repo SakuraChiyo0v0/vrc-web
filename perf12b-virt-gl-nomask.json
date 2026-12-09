@@ -1,0 +1,63 @@
+{
+  "base": "http://127.0.0.1:19450/vrcx",
+  "targets": {
+    "friends": 1100,
+    "sessions": 260,
+    "history": 1200
+  },
+  "pages": {
+    "#/game-log": {
+      "cold": {
+        "longTasks": 11,
+        "blockingMs": 507
+      },
+      "idle": {
+        "thread": "192899:192899",
+        "events": 5183,
+        "busyMs": 987,
+        "worstTaskMs": 210,
+        "longTasks": 4,
+        "budgetPerFrameMs": 6.6,
+        "bucketsMs": {
+          "js": 232,
+          "style": 364,
+          "layout": 82,
+          "paint": 83,
+          "event": 10,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 25686,
+        "rows": 30,
+        "frames": 56,
+        "landed": 2240
+      },
+      "trace": {
+        "thread": "192899:192899",
+        "events": 7125,
+        "busyMs": 2524,
+        "worstTaskMs": 120,
+        "longTasks": 9,
+        "budgetPerFrameMs": 16.8,
+        "bucketsMs": {
+          "js": 1698,
+          "style": 1213,
+          "layout": 29,
+          "paint": 103,
+          "event": 11,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 1537,
+      "verdict": "FAIL"
+    }
+  },
+  "inflate": {
+    "friends": 930,
+    "sessions": 260,
+    "history": 0
+  }
+}

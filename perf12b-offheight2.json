@@ -1,0 +1,63 @@
+{
+  "base": "http://127.0.0.1:19442/vrcx",
+  "targets": {
+    "friends": 1100,
+    "sessions": 260,
+    "history": 1200
+  },
+  "pages": {
+    "#/friends": {
+      "cold": {
+        "longTasks": 18,
+        "blockingMs": 1461
+      },
+      "idle": {
+        "thread": "150977:150977",
+        "events": 3181,
+        "busyMs": 603,
+        "worstTaskMs": 82,
+        "longTasks": 4,
+        "budgetPerFrameMs": 4,
+        "bucketsMs": {
+          "js": 16,
+          "style": 353,
+          "layout": 26,
+          "paint": 43,
+          "event": 8,
+          "other": 0
+        }
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 8416,
+        "rows": 58,
+        "frames": 43,
+        "landed": 1720
+      },
+      "trace": {
+        "thread": "150977:150977",
+        "events": 6087,
+        "busyMs": 2577,
+        "worstTaskMs": 92,
+        "longTasks": 23,
+        "budgetPerFrameMs": 17.2,
+        "bucketsMs": {
+          "js": 1287,
+          "style": 1781,
+          "layout": 96,
+          "paint": 144,
+          "event": 16,
+          "other": 0
+        }
+      },
+      "scrollCostMs": 1974,
+      "verdict": "FAIL"
+    }
+  },
+  "inflate": {
+    "friends": 930,
+    "sessions": 0,
+    "history": 0
+  }
+}

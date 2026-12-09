@@ -1,0 +1,109 @@
+{
+  "base": "http://127.0.0.1:19450/vrcx",
+  "targets": {
+    "friends": 1100,
+    "sessions": 260,
+    "history": 1200
+  },
+  "pages": {
+    "#/friends": {
+      "pageSize": null,
+      "cold": {
+        "longTasks": 13,
+        "blockingMs": 1167
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 8525,
+        "rows": 58,
+        "frames": 52,
+        "landed": 2080
+      },
+      "trace": {
+        "thread": "123355:123355",
+        "events": 8668,
+        "busyMs": 2595,
+        "worstTaskMs": 100,
+        "longTasks": 10,
+        "budgetPerFrameMs": 17.3,
+        "bucketsMs": {
+          "js": 1839,
+          "style": 1646,
+          "layout": 155,
+          "paint": 194,
+          "event": 25,
+          "other": 0
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "#/game-log": {
+      "cold": {
+        "longTasks": 33,
+        "blockingMs": 2032
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 25479,
+        "rows": 30,
+        "frames": 64,
+        "landed": 2560
+      },
+      "trace": {
+        "thread": "123355:123355",
+        "events": 7662,
+        "busyMs": 2613,
+        "worstTaskMs": 99,
+        "longTasks": 20,
+        "budgetPerFrameMs": 17.4,
+        "bucketsMs": {
+          "js": 204,
+          "style": 950,
+          "layout": 47,
+          "paint": 135,
+          "event": 11,
+          "other": 0
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "#/instance-history": {
+      "cold": {
+        "longTasks": 65,
+        "blockingMs": 2939
+      },
+      "scroll": {
+        "scroller": true,
+        "kind": "inner",
+        "room": 43136,
+        "rows": 30,
+        "frames": 43,
+        "landed": 1720
+      },
+      "trace": {
+        "thread": "123355:123355",
+        "events": 3878,
+        "busyMs": 2698,
+        "worstTaskMs": 98,
+        "longTasks": 31,
+        "budgetPerFrameMs": 18,
+        "bucketsMs": {
+          "js": 2496,
+          "style": 1471,
+          "layout": 34,
+          "paint": 72,
+          "event": 8,
+          "other": 0
+        }
+      },
+      "verdict": "FAIL"
+    }
+  },
+  "inflate": {
+    "friends": 930,
+    "sessions": 260,
+    "history": 1200
+  }
+}
